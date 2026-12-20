@@ -41,7 +41,6 @@ A collection of manually curated links to useful or interesting compsci/cybersec
 - [SS64](https://ss64.com/) - Command-line reference for Bash, PowerShell, CMD, and more.
 - [Beej's Guides](https://beej.us/guide/) - Free, plain-language guides covering network programming, C, IPC, and more.
 - [Unicode Confusables](https://util.unicode.org/UnicodeJsps/confusables.jsp) - Look up visually similar Unicode characters (relevant to both internationalization and security).
-- [A Short IPv6 Guide for Home IPv4 Admins](https://gist.github.com/timothyham/dd003dbad5614b425a8325ec820fd785) - Practical IPv6 primer by Timothy Ham.
 
 ### Learning & Roadmaps
 
@@ -53,6 +52,7 @@ A collection of manually curated links to useful or interesting compsci/cybersec
 - [Wizard Zines Comics](https://wizardzines.com/comics/) - Illustrated explainers on Linux, networking, and programming concepts by Julia Evans.
 - [IBM Think: Prompt Engineering](https://www.ibm.com/think/prompt-engineering) - Practical introduction to prompting LLMs effectively.
 - [PAIR Explorables](https://pair.withgoogle.com/explorables/) - Interactive essays on machine learning concepts from Google's People + AI Research team.
+- [A Short IPv6 Guide for Home IPv4 Admins](https://gist.github.com/timothyham/dd003dbad5614b425a8325ec820fd785) - Practical IPv6 primer by Timothy Ham.
 
 ### Tools & Utilities
 
