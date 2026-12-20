@@ -46,6 +46,10 @@ function openPreview(resource, button, keyboard) {
     image.alt = `Website preview for ${resource.title}`;
     image.referrerPolicy = 'no-referrer';
     image.src = resource.preview.src;
+    // Shape the image element like the picture. The thumbnail usually knows the shape already, so nothing moves on load.
+    const shape = (source) => { if (source?.naturalWidth) image.style.setProperty('--ratio', source.naturalWidth / source.naturalHeight); };
+    shape(button.querySelector('img'));
+    image.addEventListener('load', () => shape(image), { once: true });
     figure.append(image);
     watchImage(image, figure);
   }
