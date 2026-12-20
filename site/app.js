@@ -72,8 +72,13 @@ function openPreview(resource, button, keyboard) {
   panel.hidden = false;
   button.setAttribute('aria-expanded', 'true');
   requestAnimationFrame(() => panel.classList.add('is-opening'));
-  panel.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-  if (keyboard) panel.querySelector('.close-preview').focus({ preventScroll: true });
+  revealPanel();
+  if (keyboard) {
+    // On a short window the focused Close can sit below the view. Focus must stay visible.
+    const close = panel.querySelector('.close-preview');
+    close.focus({ preventScroll: true });
+    close.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }
 }
 
 function setSection({ focus = false } = {}) {
@@ -122,6 +127,20 @@ function revealSectionStart(section) {
   if (offset >= 0) return;
   const padding = parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0;
   scroller.scrollBy({ top: offset - padding, behavior: 'instant' });
+}
+
+// Show the whole panel when it fits. When it does not fit, show its start and keep that in view.
+function revealPanel() {
+  const scroller = galleryScroller();
+  const page = scroller === document.scrollingElement;
+  const viewTop = page ? 0 : scroller.getBoundingClientRect().top;
+  const viewHeight = page ? innerHeight : scroller.clientHeight;
+  const padding = parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0;
+  const { top, bottom } = panel.getBoundingClientRect();
+  const start = top - viewTop - padding;
+  const end = bottom - viewTop - viewHeight;
+  if (start < 0) scroller.scrollBy({ top: start, behavior: 'instant' });
+  else if (end > 0) scroller.scrollBy({ top: Math.min(end, start), behavior: 'instant' });
 }
 
 const normalize = (value) => value.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase();

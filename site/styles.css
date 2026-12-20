@@ -72,7 +72,7 @@ main{min-width:0;padding:30px 36px 24px}
 .resource-count{font-size:12px;color:var(--secondary);margin:0;white-space:nowrap;font-variant-numeric:tabular-nums}
 .section-description{color:var(--secondary);font-size:14px;max-width:70ch;margin:-8px 0 28px;white-space:pre-line}
 .resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 24px}
-.resource{min-width:0}
+.resource{min-width:0;container-type:inline-size}
 .resource-thumbnail{display:block;position:relative;width:100%;aspect-ratio:1.6;padding:0;border:0;border-radius:var(--radius);overflow:hidden;background:transparent;text-align:left;isolation:isolate}
 .resource-thumbnail img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
 .resource-thumbnail:not(.has-no-image) .preview-fallback{visibility:hidden}
@@ -90,6 +90,8 @@ main{min-width:0;padding:30px 36px 24px}
 .resource h3 a:hover svg,.resource h3 a:focus-visible svg{opacity:1}
 .resource-description{font-size:13px;color:var(--secondary);line-height:1.8;margin:0 0 10px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .resource-domain{display:block;max-width:44%;min-width:0;color:var(--secondary);font-size:11px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+/* In a narrow column the domain moves under the title, so the title keeps the full width. */
+@container (max-width:249px){.resource-heading{flex-direction:column;gap:2px}.resource h3{flex:none}.resource-domain{max-width:100%;text-align:left}}
 .expanded-preview{--image-height:340px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;position:relative;background:var(--index);padding:24px;margin-bottom:32px;border-radius:var(--radius)}
 .expanded-image{min-width:0;display:flex;align-items:center;justify-content:center;position:relative;border-radius:var(--radius);overflow:hidden}
 /* The image element takes the picture's own shape, so the shared radius clips the picture itself. */
@@ -104,7 +106,7 @@ main{min-width:0;padding:30px 36px 24px}
 .expanded-domain{font-size:11px;color:var(--secondary);margin:0;overflow-wrap:anywhere}
 .close-preview{position:absolute;right:8px;top:8px;background:transparent;color:var(--secondary);width:32px;height:32px;display:grid;place-items:center;border-radius:var(--radius)}
 .close-preview:focus-visible{outline-offset:0}
-.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--rule);border-radius:var(--radius);background:var(--canvas);color:var(--ink)}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;min-height:44px;padding:10px 16px;font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--rule);border-radius:var(--radius);background:var(--canvas);color:var(--ink)}
 .button.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
 .button svg{width:17px;height:17px}
 .related-links{margin-top:20px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px;color:var(--secondary)}
@@ -125,19 +127,21 @@ main{min-width:0;padding:30px 36px 24px}
   .index-panel{padding-inline:12px}
 }
 @media(min-width:841px) and (max-width:1100px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:841px) and (max-width:999px){.expanded-preview{--image-height:260px;grid-template-columns:1fr}.expanded-image{justify-content:flex-start}.expanded-content{position:relative;padding-right:0}.expanded-heading{margin-right:36px}.close-preview{top:-6px;right:-8px}}
+/* The panel stacks wherever its text column would be too narrow. */
+@media(min-width:541px) and (max-width:699px),(min-width:841px) and (max-width:999px){.expanded-preview{--image-height:260px;grid-template-columns:1fr}.expanded-image{justify-content:flex-start}.expanded-content{position:relative;padding-right:0}.expanded-heading{margin-right:36px}.close-preview{top:-6px;right:-8px}}
 /* Wide screens: the frame fills the window and never moves. The index and the gallery scroll inside it. */
 @media(min-width:841px){
   body{height:100svh;overflow:hidden}
   .catalog{display:flex;flex-direction:column;height:100%}
   .site-header{flex-shrink:0}
   .catalog-layout{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
-  .index-panel,main{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--secondary) transparent}
+  .index-panel,main{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--secondary) transparent;scroll-padding-block:8px}
   main{scrollbar-gutter:stable;scroll-padding-top:30px;border-bottom-right-radius:var(--radius)}
 }
 @media(max-width:840px){
   html{scrollbar-gutter:stable}
   body{padding:16px}
+  .catalog{min-height:calc(100svh - 32px)}
   .catalog-layout{display:block;min-height:0}
   .site-header{grid-template-columns:180px minmax(0,1fr);min-height:108px}
   .wordmark{font-size:28px;padding:22px 24px}
@@ -162,7 +166,7 @@ main{min-width:0;padding:30px 36px 24px}
 }
 @media(max-width:540px){
   body{padding:0}
-  .catalog{border-radius:0}
+  .catalog{min-height:100svh;border-radius:0}
   .site-header{grid-template-columns:minmax(0,1fr) auto;min-height:106px;align-items:center}
   .wordmark{padding:23px 20px;font-size:27px}
   .wordmark svg{width:25px;height:25px;vertical-align:-3px}
@@ -201,7 +205,7 @@ main{min-width:0;padding:30px 36px 24px}
 }
 /* A mouse needs less room than a finger. Any touch input keeps the 44px index targets. */
 @media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.index-group h2{margin-bottom:8px}.index-group li+li{margin-top:2px}.index-group a{min-height:36px;padding-block:6px}}
-@media(pointer:coarse){.thumbnail-action{opacity:1}.close-preview{width:44px;height:44px;margin:-6px}.resource h3 svg{opacity:1}}
+@media(pointer:coarse){.thumbnail-action{opacity:1}.close-preview{width:44px;height:44px;margin:-6px}.resource h3 svg{opacity:1}.resource h3 a{display:inline-block;padding-block:11px;margin-block:-11px}.related-links a{display:flex;align-items:center;min-height:44px}}
 @media(pointer:coarse) and (max-width:540px){.close-preview{margin:0}}
 @media(prefers-reduced-motion:no-preference){
   .thumbnail-action,.resource h3 svg{transition:opacity .15s ease}
