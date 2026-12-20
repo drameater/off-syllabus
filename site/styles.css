@@ -212,7 +212,7 @@ main{min-width:0;padding:30px 36px 24px}
 }
 /* A mouse needs less room than a finger. Any touch input keeps the 44px index targets. */
 @media(hover:hover) and (pointer:fine) and (not (any-pointer:coarse)){.index-group h2{margin-bottom:8px}.index-group li+li{margin-top:2px}.index-group a{min-height:36px;padding-block:6px}}
-@media(pointer:coarse){.thumbnail-action{opacity:1}.close-preview{width:44px;height:44px;margin:-6px}.resource h3 svg{opacity:1}.resource h3 a{display:inline-block;padding-block:12px;margin-block:-12px}.related-links a{display:flex;align-items:center;min-height:44px}}
+@media(pointer:coarse){.thumbnail-action{opacity:1}.close-preview{width:44px;height:44px;margin:-6px}.resource h3 svg{opacity:1}.resource h3{position:relative}.resource h3 a::after{content:"";position:absolute;inset:-12px 0}.related-links a{display:flex;align-items:center;min-height:44px}}
 @media(pointer:coarse) and (max-width:540px){.close-preview{margin:0}}
 @media(prefers-reduced-motion:no-preference){
   .thumbnail-action,.resource h3 svg{transition:opacity .15s ease}
