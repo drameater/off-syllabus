@@ -103,7 +103,9 @@ function setSection({ focus = false } = {}) {
   clearSearch.hidden = true;
   searchStatus.hidden = true;
   emptyState.hidden = true;
-  if (!hash || target.id !== hash) history.replaceState(null, '', `#${selectedSection}`);
+  // Correct a wrong hash, but add none to a plain address. A hash written during load makes the browser
+  // jump to that section, past the header, and start keyboard focus there.
+  if (hash && target.id !== hash) history.replaceState(null, '', `#${selectedSection}`);
   const url = new URL(location.href);
   url.searchParams.delete('q');
   url.searchParams.delete('variant');

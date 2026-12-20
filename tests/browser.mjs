@@ -162,6 +162,18 @@ try {
   await page.locator('.search-status:visible').waitFor();
   assert.ok(await page.locator('.resource:visible').count() > 0);
   assert.equal(await page.locator('#resource-search').inputValue(), 'cryptography');
+  // A first visit starts at the top, with the header in view. The first Tab stop is the skip link.
+  for (const address of ['', '?q=cryptography']) {
+    const firstVisit = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await firstVisit.route('**/*', (route) => route.request().url().startsWith(origin) ? route.continue() : route.abort());
+    await firstVisit.goto(`${origin}/off-syllabus/${address}`);
+    await firstVisit.locator('.resource:visible').first().waitFor();
+    await firstVisit.waitForTimeout(250);
+    assert.equal(await firstVisit.evaluate(() => scrollY), 0, `A first visit to "${address}" starts below the header`);
+    await firstVisit.keyboard.press('Tab');
+    assert.equal(await firstVisit.evaluate(() => document.activeElement.className), 'skip-link', `The first Tab stop on "${address}" is not the skip link`);
+    await firstVisit.close();
+  }
   const noScript = await browser.newPage({ javaScriptEnabled: false });
   await noScript.goto(`${origin}/off-syllabus/`);
   assert.equal(await noScript.locator('.resource:visible').count(), resourceCount);
