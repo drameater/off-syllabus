@@ -84,6 +84,27 @@ try {
   assert.equal(await page.locator('.empty-state:visible').count(), 1);
   await page.locator('[data-reset-search]').click();
   assert.equal(await page.locator('.resource:visible').count(), selectedSection.resources.length);
+  // Choosing a section updates the gallery in place. It must not scroll the page.
+  const longSection = sections.reduce((longest, section) => section.resources.length > longest.resources.length ? section : longest);
+  const shortSection = sections.find((section) => section !== longSection && section !== selectedSection && section.resources.length);
+  await page.setViewportSize({ width: 1440, height: 700 });
+  await page.evaluate(() => window.scrollTo(0, 0));
+  // A DOM click, so Playwright does not scroll the link into view first.
+  await page.locator(`[data-section-link][href="#${longSection.id}"]`).evaluate((link) => link.click());
+  await page.locator(`[id="${longSection.id}"]:visible`).waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight + 200), 'The longest section must make the page scrollable');
+  assert.equal(await page.evaluate(() => scrollY), 0, 'Choosing a section scrolled the page');
+  assert.equal(await page.evaluate(() => document.activeElement.closest('.resource-section')?.id), longSection.id);
+  await page.goBack();
+  await page.locator(`[id="${selectedSection.id}"]:visible`).waitFor();
+  assert.equal(await page.locator(`[data-section-link][href="#${selectedSection.id}"]`).getAttribute('aria-current'), 'page');
+  await page.goForward();
+  await page.locator(`[id="${longSection.id}"]:visible`).waitFor();
+  // After scrolling past a section's start, the next section must start on screen.
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.locator(`[data-section-link][href="#${shortSection.id}"]`).evaluate((link) => link.click());
+  await page.locator(`[id="${shortSection.id}"]:visible`).waitFor();
+  assert.ok(await page.locator(`[id="${shortSection.id}"]`).evaluate((section) => { const top = section.getBoundingClientRect().top; return top >= 0 && top < innerHeight; }), 'The new section starts off screen');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForFunction(() => !document.getElementById('index-menu').open);
   assert.equal(await page.locator('#index-menu').getAttribute('open'), null);

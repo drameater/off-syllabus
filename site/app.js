@@ -100,9 +100,17 @@ function setSection({ focus = false } = {}) {
   history.replaceState(null, '', url);
   if (compact.matches) menu.open = false;
   if (focus) {
-    target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    revealSectionStart(target);
     target.querySelector('h2').focus({ preventScroll: true });
   }
+}
+
+// Keep the page where it is. Scroll only if the reader has already scrolled past the section's start.
+function revealSectionStart(section) {
+  const top = section.getBoundingClientRect().top;
+  if (top >= 0) return;
+  const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  window.scrollBy({ top: top - padding, behavior: 'instant' });
 }
 
 const normalize = (value) => value.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -143,7 +151,13 @@ document.addEventListener('click', (event) => {
   const button = event.target.closest('[data-preview]');
   if (button) openPreview(resourceById.get(button.dataset.preview), button, event.detail === 0);
   const categoryLink = event.target.closest('[data-section-link],.wordmark a');
-  if (categoryLink && categoryLink.hash === location.hash) setSection({ focus: true });
+  const plainClick = event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  if (categoryLink && plainClick && categoryLink.origin === location.origin && categoryLink.pathname === location.pathname) {
+    // Change the URL without the browser's own jump to the section anchor.
+    event.preventDefault();
+    if (categoryLink.hash !== location.hash) history.pushState(null, '', categoryLink.hash);
+    setSection({ focus: true });
+  }
 });
 panel.querySelector('.close-preview').addEventListener('click', () => closePreview({ restoreFocus: true }));
 document.addEventListener('keydown', (event) => {
