@@ -11,6 +11,11 @@ A collection of manually curated links to useful or interesting compsci/cybersec
   - [Learning & Roadmaps](#learning--roadmaps)
   - [Tools & Utilities](#tools--utilities)
   - [Interesting Reading](#interesting-reading)
+- [AI](#ai)
+  - [Concepts](#concepts)
+  - [Benchmarks & Leaderboards](#benchmarks--leaderboards)
+  - [Subscriptions & Harnesses](#subscriptions--harnesses)
+  - [Skills & Standards](#skills--standards)
 - [Cybersecurity](#cybersecurity)
   - [Learning & Training](#learning--training)
   - [Reference & Cheat Sheets](#reference--cheat-sheets)
@@ -18,6 +23,10 @@ A collection of manually curated links to useful or interesting compsci/cybersec
   - [Research & Reporting](#research--reporting)
   - [Cryptography](#cryptography)
   - [Living off the Land](#living-off-the-land)
+  - [AI Security](#ai-security)
+- [UI/UX Design](#uiux-design)
+  - [Learning & Reference](#learning--reference)
+  - [Utilities](#utilities)
 
 ---
 
@@ -29,9 +38,6 @@ A collection of manually curated links to useful or interesting compsci/cybersec
 - [MDN Web Docs](https://developer.mozilla.org/en-US/docs/Web) - The authoritative reference for HTML, CSS, JavaScript, and Web APIs, maintained by Mozilla and other browser vendors.
 - [MDN Glossary](https://developer.mozilla.org/en-US/docs/Glossary) - Definitions of web-development terminology, jargon, acronyms, and abbreviations.
 - [W3Schools](https://www.w3schools.com/) - Beginner-friendly web technology reference and tutorials.
-- [Component Gallery](https://component.gallery/) - Reference collection of interface design components and common UI patterns.
-- [Index: How to Articulate](https://index.how/to/articulate) - A practical glossary of interface-design terminology spanning typography, color, layout, interaction, motion, accessibility, and visual effects.
-- [Mockdown](https://www.mockdown.design/) - Browser-based tool for creating quick UI mockups using Markdown-like syntax.
 - [SS64](https://ss64.com/) - Command-line reference for Bash, PowerShell, CMD, and more.
 - [Beej's Guides](https://beej.us/guide/) - Free, plain-language guides covering network programming, C, IPC, and more.
 - [Unicode Confusables](https://util.unicode.org/UnicodeJsps/confusables.jsp) - Look up visually similar Unicode characters (relevant to both internationalization and security).
@@ -55,7 +61,6 @@ A collection of manually curated links to useful or interesting compsci/cybersec
   - _(See also: [Oh Shit, Git!?](https://ohshitgit.com/); same content, no filter)_
 - [Coding Fonts](https://coding-fonts.pages.dev/) - Interactive preview of popular programming and terminal fonts.
 - [Nerd Fonts](https://www.nerdfonts.com/) - Patched developer fonts aggregating icons from Font Awesome, Devicons, Octicons, and more.
-- [OKLCH Color Picker](https://oklch.net/) - Color picker using the perceptually uniform OKLCH color space.
 - [Alembic Shader Lab](https://lab.alembic.space/) - Browser-based playground for creating, combining, and exporting procedural and image shaders.
 - [Blueprint](https://www.blueprint.io/) - AI-assisted tool for designing hardware prototypes through conversation.
 - [Cloudflare Radar](https://radar.cloudflare.com/) - Interactive view of global Internet traffic, outages, routing, protocol adoption, bot activity, attacks, domain trends, and network quality.
@@ -66,11 +71,50 @@ A collection of manually curated links to useful or interesting compsci/cybersec
 - [Making Software](https://www.makingsoftware.com/) - An in-progress illustrated book explaining how everyday software internals actually work (touchscreens, Gaussian blur, Bézier curves, etc.).
 - [Interim Computer Museum](https://icm.museum/) - Hands-on computing-history museum preserving vintage hardware and software through interactive and remotely accessible systems.
 - [Beginner's Guide to Linkers](https://www.lurklurk.org/linkers/linkers.html) - Detailed introduction to how native linkers combine object files, resolve symbols, lay out code and data, manage libraries, and produce executable programs.
-- [How LLMs Actually Work](https://www.0xkato.xyz/how-llms-actually-work/) - Accessible, low-math walkthrough of transformer-based language models, from tokenization and embeddings through positional information, attention, feed-forward layers, and next-token prediction.
 - [Bret Victor's Reading List](https://worrydream.com/refs/) - Bret Victor's personal bibliography: papers and essays that shaped his thinking on programming, education, and interfaces.
 - [Bret Victor Refs (Searchable Mirror)](https://bret-victor-refs.vercel.app/) - An alternate presentation of the above.
 - [Anthropic Engineering Blog](https://www.anthropic.com/engineering) - Technical deep dives from Anthropic's engineering team on building and scaling Claude.
 - [OpenAI Engineering Blog](https://openai.com/news/engineering/) - Engineering stories and technical details from OpenAI on infrastructure, models, and tooling.
+
+---
+
+## AI
+
+### Concepts
+
+- [Anthropic Glossary](https://platform.claude.com/docs/en/about-claude/glossary) - Short definitions of core LLM terms, including tokens, context window, temperature, RAG, and fine-tuning. The terms apply to all models, not only Claude.
+- [The Anatomy of an Agent Harness](https://www.langchain.com/blog/the-anatomy-of-an-agent-harness) - Explains the model/harness split: the harness is all the code, tools, state, and feedback loops around the model, so Agent = Model + Harness.
+- [How LLMs Actually Work](https://www.0xkato.xyz/how-llms-actually-work/) - Accessible, low-math walkthrough of transformer-based language models, from tokenization and embeddings through positional information, attention, feed-forward layers, and next-token prediction.
+
+### Benchmarks & Leaderboards
+
+- [Artificial Analysis](https://artificialanalysis.ai/) - Independent benchmarks that compare AI models and API providers on intelligence, price, speed, and latency.
+- [Artificial Analysis Coding Agent Index](https://artificialanalysis.ai/agents/coding-agents) - Ranks coding-agent setups (harness plus model) on coding benchmarks, with cost and run time for each.
+- [Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard) - Runs the same open-weight models in more than a dozen coding-agent harnesses to show how much the harness changes results. Every run is public.
+- [OpenRouter Rankings](https://openrouter.ai/rankings) - Ranks models by real-world use, measured in weekly token volume through OpenRouter's API.
+- [METR Time Horizons](https://metr.org/time-horizons/) - Tracks how long a task frontier AI agents can complete, measured in human working time, and how fast that length grows.
+
+### Subscriptions & Harnesses
+
+Last reviewed: December 2026. Plans, limits, and prices change often, so check each pricing page.
+
+- [ChatGPT](https://chatgpt.com/pricing) - OpenAI's assistant. Every plan includes some access to Codex, OpenAI's coding agent; Plus and Pro include more.
+- [Gemini](https://gemini.google/subscriptions/) - Google's assistant. Every plan includes some use of Antigravity, Google's coding agent platform; Pro and Ultra raise the rate limits.
+  - _(See also: [Google Antigravity](https://antigravity.google/); agent manager app, CLI, IDE, and SDK for agentic coding)_
+- [Claude](https://claude.com/pricing) - Anthropic's assistant. Pro and higher plans include Claude Code, Anthropic's coding agent.
+- [OpenCode](https://opencode.ai/) - Open-source coding agent for the terminal, desktop, and mobile. It works with 200+ model providers and includes free models.
+  - _(See also: [OpenCode Go](https://opencode.ai/go); low-cost subscription to curated models)_
+- [Pi](https://pi.dev/) - Minimal, open-source coding agent harness. You adapt it with extensions, skills, prompt templates, and themes, shared as Pi packages.
+- [omp](https://omp.sh/) - Open-source fork of Pi with IDE features built in, including language-server and debugger tools, and support for 60+ model providers.
+  - _(See also: [OMP Pass](https://pass.omp.sh/); subscription that bundles frontier models for omp, launched December 2026)_
+- [T3 Code](https://t3.codes/) - Free, open-source wrapper for other harnesses: one desktop, web, and mobile app that drives Claude Code, Codex, Antigravity, OpenCode, Pi, and more on the subscriptions you already have.
+
+### Skills & Standards
+
+- [Agent Skills](https://agentskills.io/) - Open specification for agent skills: folders of instructions and resources that an agent loads only when a task needs them. Most major harnesses support it.
+- [skills.sh](https://skills.sh/) - Vercel's directory of agent skills, ranked by installs, with a CLI to find and add them.
+- [AGENTS.md](https://agents.md/) - Open format for a README-style file that tells coding agents how to build, test, and work in a project.
+- [MCP Registry](https://registry.modelcontextprotocol.io/) - Official registry of Model Context Protocol (MCP) servers, which connect agents to tools and data.
 
 ---
 
@@ -105,7 +149,6 @@ A collection of manually curated links to useful or interesting compsci/cybersec
 - [CyberChef (Cyber Skyline Mirror)](https://cyberchef.cyberskyline.com/) - Mirror of CyberChef, hosted by Cyber Skyline.
 - [GreyNoise Check Labs](https://check.labs.greynoise.io/) - Quick lookup to determine if an IP is known internet scanner noise.
 - [Living off the False Positive](https://br0k3nlab.com/LoFP/) - Nightly refreshed, searchable collection of false-positive conditions extracted from popular detection rules and organized by rule source, data source, and MITRE ATT&CK technique; useful for alert triage, detection engineering, and evaluating evasive opportunities.
-- [PromptIntel](https://promptintel.novahunting.ai/) - Collaborative threat intelligence platform for adversarial prompts, agent skills, and AI abuse patterns.
 - [x86re](https://x86re.com/) - x86 reverse engineering reference and resources.
 - [eBPF Party](https://ebpf.party/) - Resources and links for learning eBPF (Linux kernel observability and security).
 - [SOC Chef](https://mr-r3b00t.github.io/soc_chef/) - Reference templates for organizational security policies, processes and procedures.
@@ -129,6 +172,11 @@ A collection of manually curated links to useful or interesting compsci/cybersec
 - [pyca/cryptography](https://cryptography.io/en/latest/) - Python cryptography library with high-level recipes and low-level interfaces for common algorithms and protocols.
 - [SafeCurves](https://safecurves.cr.yp.to/) - Analysis of elliptic curve security criteria by Daniel J. Bernstein and Tanja Lange.
 - [fancy-cryptography](https://github.com/fancy-cryptography/fancy-cryptography) - Collection of advanced and non-standard cryptographic constructions.
+- [Cryptopals](https://cryptopals.com/) - Eight progressively harder sets of coding challenges that teach how real-world cryptosystems are built and attacked by having you break them yourself. Works in any programming language, and no prior crypto knowledge is needed.
+- [NIST Post-Quantum Cryptography](https://csrc.nist.gov/projects/post-quantum-cryptography) - NIST's hub for the post-quantum standards: ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for digital signatures, plus the algorithms still in standardization and migration guidance.
+  - _(See also: [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final), [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final), [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final), and [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final); the final standards and NIST's transition plan, which removes quantum-vulnerable algorithms from its standards by 2035)_
+- [NSA CNSA 2.0](https://www.nsa.gov/resources/cnsa-suite/) - NSA's Commercial National Security Algorithm Suite 2.0: the quantum-resistant algorithms required for U.S. national security systems (ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, and LMS or XMSS for software and firmware signing) and the timeline for moving to them by 2035.
+  - _(See also: [CNSA 2.0 advisory (PDF)](https://media.defense.gov/2025/May/30/2003728741/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS.PDF); the full algorithm list and transition dates by system type)_
 
 ### Living off the Land
 
@@ -146,3 +194,26 @@ Resources documenting how legitimate system tools and trusted software can be ab
 - [HijackLibs](https://hijacklibs.net/) - DLL hijacking candidates on Windows.
 - [Argfuscator](https://argfuscator.net/) - Command-line argument obfuscation techniques for common Windows binaries.
 - [LOLOL Farm](https://lolol.farm/) - Aggregator index of all the LOL-style projects in one place.
+
+### AI Security
+
+- [OWASP GenAI Security Project](https://genai.owasp.org/) - OWASP's home for the Top 10 for LLM Applications, the Top 10 for Agentic Applications, and related guidance on securing AI systems.
+- [MITRE ATLAS](https://atlas.mitre.org/) - ATT&CK-style knowledge base of adversary tactics, techniques, and real-world case studies against AI systems.
+- [PortSwigger Web LLM Attacks](https://portswigger.net/web-security/llm-attacks) - Free Web Security Academy labs on attacking LLM-integrated web apps, including indirect prompt injection and insecure output handling.
+- [Agent Breaker](https://play.lakera.ai/agent-breaker) - Lakera's free prompt-injection game: attack ten fictional AI agents, such as a code reviewer, a finance advisor, and a memory-backed assistant, through levels with stronger defenses, including indirect injection.
+- [PromptIntel](https://promptintel.novahunting.ai/) - Collaborative threat intelligence platform for adversarial prompts, agent skills, and AI abuse patterns.
+
+---
+
+## UI/UX Design
+
+### Learning & Reference
+
+- [Learning Design](https://hci.design/notes/learning-design) - Reading list of 24 design references (layout, type, color, objects and systems, interaction, and product design), each paired with a short hands-on exercise.
+- [Index: How to Articulate](https://index.how/to/articulate) - A practical glossary of interface-design terminology spanning typography, color, layout, interaction, motion, accessibility, and visual effects.
+- [Component Gallery](https://component.gallery/) - Reference collection of interface design components and common UI patterns.
+
+### Utilities
+
+- [Mockdown](https://www.mockdown.design/) - Browser-based tool for creating quick UI mockups using Markdown-like syntax.
+- [OKLCH Color Picker](https://oklch.net/) - Color picker using the perceptually uniform OKLCH color space.
