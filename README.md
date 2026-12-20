@@ -202,6 +202,7 @@ Resources documenting how legitimate system tools and trusted software can be ab
 - [PortSwigger Web LLM Attacks](https://portswigger.net/web-security/llm-attacks) - Free Web Security Academy labs on attacking LLM-integrated web apps, including indirect prompt injection and insecure output handling.
 - [Agent Breaker](https://play.lakera.ai/agent-breaker) - Lakera's free prompt-injection game: attack ten fictional AI agents, such as a code reviewer, a finance advisor, and a memory-backed assistant, through levels with stronger defenses, including indirect injection.
 - [PromptIntel](https://promptintel.novahunting.ai/) - Collaborative threat intelligence platform for adversarial prompts, agent skills, and AI abuse patterns.
+- [Introduction to Harness Engineering for Vulnerability Research](https://grahamhelton.github.io/harness-engineering-workshop-book/) - Hands-on workshop book by Graham Helton and Ryan Basden. You scope an authorized open-source target, build a harness around it with target context, deterministic tools, durable state, and a validation method, then test a security hypothesis.
 
 ---
 
