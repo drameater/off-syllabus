@@ -40,7 +40,7 @@ function openPreview(resource, button, keyboard) {
   figure.classList.toggle('has-no-image', !resource.preview || button.classList.contains('has-no-image'));
   const fallback = document.createElement('span');
   fallback.className = 'preview-fallback';
-  fallback.textContent = 'No image preview is available. You can still follow the resource link.';
+  fallback.textContent = 'Preview unavailable';
   figure.append(fallback);
   if (resource.preview) {
     const image = new Image();
@@ -53,8 +53,8 @@ function openPreview(resource, button, keyboard) {
     image.addEventListener('load', () => {
       shape(image);
       figure.classList.remove('has-no-image');
-      // A late image can change the panel's height. Keep a focused Close in view.
-      if (document.activeElement?.matches('.close-preview')) document.activeElement.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+      // A late image can change the panel's height.
+      keepCloseInView();
     }, { once: true });
     figure.append(image);
     watchImage(image, figure);
@@ -79,10 +79,8 @@ function openPreview(resource, button, keyboard) {
   requestAnimationFrame(() => panel.classList.add('is-opening'));
   revealPanel();
   if (keyboard) {
-    // On a short window the focused Close can sit below the view. Focus must stay visible.
-    const close = panel.querySelector('.close-preview');
-    close.focus({ preventScroll: true });
-    close.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    panel.querySelector('.close-preview').focus({ preventScroll: true });
+    keepCloseInView();
   }
 }
 
@@ -127,30 +125,41 @@ function setSection({ focus = false } = {}) {
 const gallery = document.getElementById('resources');
 const galleryScroller = () => getComputedStyle(gallery).overflowY === 'visible' ? document.scrollingElement : gallery;
 
+// The part of the window that shows the gallery, and the element that scrolls it.
+function galleryView() {
+  const scroller = galleryScroller();
+  const page = scroller === document.scrollingElement;
+  const top = page ? 0 : scroller.getBoundingClientRect().top;
+  return { scroller, top, height: page ? innerHeight : scroller.clientHeight, padding: parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0 };
+}
+
 // Keep the view where it is. Scroll only if the reader has already scrolled past the section's start.
 function revealSectionStart(section) {
-  const scroller = galleryScroller();
-  const viewTop = scroller === document.scrollingElement ? 0 : scroller.getBoundingClientRect().top;
-  const offset = section.getBoundingClientRect().top - viewTop;
+  const { scroller, top, padding } = galleryView();
+  const offset = section.getBoundingClientRect().top - top;
   if (offset >= 0) return;
-  const padding = parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0;
   scroller.scrollBy({ top: offset - padding, behavior: 'instant' });
 }
 
 // Show the panel with its section heading when both fit. When they do not fit, put the panel at the top
 // of the view, so the heading is never cut in half.
 function revealPanel() {
-  const scroller = galleryScroller();
-  const page = scroller === document.scrollingElement;
-  const viewTop = page ? 0 : scroller.getBoundingClientRect().top;
-  const viewHeight = page ? innerHeight : scroller.clientHeight;
-  const padding = parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0;
-  const { top, bottom } = panel.getBoundingClientRect();
-  const toSectionStart = panel.closest('.resource-section').getBoundingClientRect().top - viewTop - padding;
-  const pastBottom = bottom - viewTop - viewHeight;
-  let distance = top - viewTop - 16;
+  const { scroller, top, height, padding } = galleryView();
+  const box = panel.getBoundingClientRect();
+  const toSectionStart = panel.closest('.resource-section').getBoundingClientRect().top - top - padding;
+  const pastBottom = box.bottom - top - height;
+  let distance = box.top - top - 16;
   if (pastBottom <= toSectionStart) distance = toSectionStart < 0 ? toSectionStart : Math.max(0, pastBottom);
   if (distance) scroller.scrollBy({ top: distance, behavior: 'instant' });
+}
+
+// Keyboard focus must stay visible. Scroll only when a focused Close is outside the view.
+function keepCloseInView() {
+  const close = panel.querySelector('.close-preview');
+  if (document.activeElement !== close) return;
+  const { top, height } = galleryView();
+  const box = close.getBoundingClientRect();
+  if (box.top < top || box.bottom > top + height) close.scrollIntoView({ block: 'nearest', behavior: 'instant' });
 }
 
 const normalize = (value) => value.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase();

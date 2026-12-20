@@ -8,8 +8,16 @@ import { readmePages } from './readme.mjs';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const external = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
 
+// Keep the arrow on the line of the title's last word, so it never wraps alone. A very long last word stays free to break.
+function titleHtml(title) {
+  const start = title.lastIndexOf(' ') + 1;
+  const last = title.slice(start);
+  if (last.length > 20) return `${e(title)}${external}`;
+  return `${e(title.slice(0, start))}<span class="title-end">${e(last)}${external}</span>`;
+}
+
 function previewHtml(resource) {
-  const fallback = `<span class="preview-fallback" aria-hidden="true"><span>${e(resource.domain)}</span><small>Preview unavailable</small></span>`;
+  const fallback = '<span class="preview-fallback" aria-hidden="true">Preview unavailable</span>';
   return `${fallback}${resource.preview ? `<img src="${e(resource.preview.src)}" alt="" width="640" height="400" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}`;
 }
 
@@ -41,7 +49,7 @@ export async function build({ network = true, refresh = false, screenshots = tru
   }
   const firstSection = groups[0].sections[0].id;
   const navigation = (home) => groups.map((group) => `<div class="index-group"><h2>${e(group.title)}</h2><ul>${group.sections.map((section) => `<li><a href="${home}#${e(section.id)}" data-section-link><span>${e(section.title)}</span></a></li>`).join('')}</ul></div>`).join('');
-  const content = groups.map((group) => group.sections.map((section) => `<section class="resource-section" id="${e(section.id)}" aria-labelledby="heading-${e(section.id.replaceAll('/', '-'))}"><header class="section-heading"><h2 id="heading-${e(section.id.replaceAll('/', '-'))}" tabindex="-1">${e(section.title)}</h2><p class="resource-count">${section.resources.length} resources</p></header>${section.description ? `<p class="section-description">${e(section.description)}</p>` : ''}<div class="preview-slot"></div><div class="resource-grid">${section.resources.map((resource) => `<article class="resource" id="${resource.id}" data-resource-id="${resource.id}"><button type="button" class="resource-thumbnail${resource.preview ? '' : ' has-no-image'}" data-preview="${resource.id}" aria-label="Preview ${e(resource.title)}" aria-expanded="false" aria-controls="preview-panel">${previewHtml(resource)}<span class="thumbnail-action" aria-hidden="true">Preview</span></button><div class="resource-heading"><h3><a href="${e(resource.url)}" target="_blank" rel="noopener noreferrer">${e(resource.title)}${external}</a></h3><span class="resource-domain" title="${e(resource.domain)}">${e(resource.domain)}</span></div>${resource.description ? `<p class="resource-description">${e(resource.description)}</p>` : ''}</article>`).join('')}</div></section>`).join('')).join('');
+  const content = groups.map((group) => group.sections.map((section) => `<section class="resource-section" id="${e(section.id)}" aria-labelledby="heading-${e(section.id.replaceAll('/', '-'))}"><header class="section-heading"><h2 id="heading-${e(section.id.replaceAll('/', '-'))}" tabindex="-1">${e(section.title)}</h2><p class="resource-count">${section.resources.length} resources</p></header>${section.description ? `<p class="section-description">${e(section.description)}</p>` : ''}<div class="preview-slot"></div><div class="resource-grid">${section.resources.map((resource) => `<article class="resource" id="${resource.id}" data-resource-id="${resource.id}"><button type="button" class="resource-thumbnail${resource.preview ? '' : ' has-no-image'}" data-preview="${resource.id}" aria-label="Preview ${e(resource.title)}" aria-expanded="false" aria-controls="preview-panel">${previewHtml(resource)}<span class="thumbnail-action" aria-hidden="true">Preview</span></button><div class="resource-heading"><h3><a href="${e(resource.url)}" target="_blank" rel="noopener noreferrer">${titleHtml(resource.title)}</a></h3><span class="resource-domain" title="${e(resource.domain)}">${e(resource.domain)}</span></div>${resource.description ? `<p class="resource-description">${e(resource.description)}</p>` : ''}</article>`).join('')}</div></section>`).join('')).join('');
   const repository = process.env.GITHUB_REPOSITORY || 'drameater/off-syllabus';
   const source = `https://github.com/${repository}`;
   const template = await readFile(path.join(root, 'site', 'index.html'), 'utf8');

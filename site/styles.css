@@ -77,14 +77,13 @@ main{min-width:0;padding:30px 36px 24px}
 .resource-thumbnail img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
 .resource-thumbnail:not(.has-no-image) .preview-fallback{visibility:hidden}
 .resource-thumbnail.has-no-image img{display:none}
-.preview-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:start;gap:10px;padding:20px;background:var(--index);color:var(--secondary)}
-.preview-fallback>span{font:500 clamp(16px,1.8vw,22px)/1.2 var(--font-display);color:var(--ink);overflow-wrap:anywhere}
-.preview-fallback small{font-size:12px}
+.preview-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:var(--index);color:var(--secondary);font-size:12px;text-align:center}
 .thumbnail-action{position:absolute;bottom:10px;right:10px;background:var(--canvas);color:var(--ink);font-size:12px;font-weight:500;line-height:1.5;padding:5px 10px;border-radius:var(--radius);opacity:0}
 .resource-thumbnail:hover .thumbnail-action,.resource-thumbnail:focus-visible .thumbnail-action{opacity:1}
 .resource-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:14px 0 7px}
 .resource h3{flex:1;min-width:0;font:750 15px/1.4 var(--font-body);letter-spacing:-.02em;margin:0;text-wrap:pretty;overflow-wrap:anywhere}
 .resource h3 a{text-decoration:none}
+.title-end{white-space:nowrap}
 .resource h3 svg{width:15px;height:15px;vertical-align:-2px;margin-left:4px;color:var(--accent);opacity:0}
 .resource h3 a:hover,.resource h3 a:focus-visible{color:var(--accent);text-decoration:underline}
 .resource h3 a:hover svg,.resource h3 a:focus-visible svg{opacity:1}
@@ -132,8 +131,8 @@ main{min-width:0;padding:30px 36px 24px}
   .index-group a{font-size:12px}
 }
 @media(min-width:841px) and (max-width:1100px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* The panel stacks wherever its text column would be too narrow. */
-@media(min-width:541px) and (max-width:699px),(min-width:841px) and (max-width:999px){.expanded-preview{--image-height:260px;grid-template-columns:1fr}.expanded-image{justify-content:flex-start}.expanded-content{position:relative;padding-right:0}.expanded-heading{margin-right:36px}.close-preview{top:-6px;right:-8px}}
+/* The panel stacks wherever its text column would be too narrow. The image leaves the corner free for Close. */
+@media(min-width:541px) and (max-width:699px),(min-width:841px) and (max-width:999px){.expanded-preview{--image-height:260px;grid-template-columns:1fr}.expanded-image{justify-content:flex-start;margin-right:40px}.expanded-content{padding-right:0}}
 /* Wide screens: the frame fills the window and never moves. The index and the gallery scroll inside it. */
 @media(min-width:841px){
   body{height:100svh;overflow:hidden}
@@ -192,7 +191,6 @@ main{min-width:0;padding:30px 36px 24px}
   .resource-description{font-size:14px}
   .resource-domain{font-size:12px}
   .resource-thumbnail{aspect-ratio:1.6}
-  .preview-fallback>span{font-size:22px}
   .expanded-preview{grid-template-columns:1fr;padding:20px}
   .expanded-content{position:relative;padding-right:0}
   .expanded-heading{margin-right:40px}
