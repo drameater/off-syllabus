@@ -1,0 +1,23 @@
+{
+  "name": "off-syllabus",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs",
+    "previews:refresh": "node scripts/build.mjs --refresh",
+    "setup:browsers": "playwright install chromium",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/browser.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "marked": "18.4.2",
+    "parse5": "8.1.1",
+    "playwright": "1.66.0"
+  }
+}

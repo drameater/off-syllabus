@@ -1,0 +1,137 @@
+import assert from 'node:assert/strict';
+import { chromium } from 'playwright';
+import { startServer } from '../scripts/serve.mjs';
+import { readFile } from 'node:fs/promises';
+import { parseReadme } from '../scripts/catalog.mjs';
+import { readmePages } from '../scripts/readme.mjs';
+import { parseFragment } from 'parse5';
+
+const catalog = parseReadme(await readFile(new URL('../README.md', import.meta.url), 'utf8'));
+const sections = catalog.flatMap((group) => group.sections);
+const resourceCount = sections.reduce((count, section) => count + section.resources.length, 0);
+const initialSection = sections[0];
+const selectedSection = sections.find((section) => section.resources.length && section !== initialSection) || initialSection;
+const mobileSection = sections.at(-1);
+const nodeText = (node) => node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(nodeText).join('');
+const description = nodeText(parseFragment(readmePages(await readFile(new URL('../README.md', import.meta.url), 'utf8')).about)).trim();
+
+const preview = startServer({ port: 0, basePath: '/off-syllabus/' });
+await new Promise((resolve) => preview.server.on('listening', resolve));
+const origin = `http://127.0.0.1:${preview.server.address().port}`;
+const browser = await chromium.launch({ headless: true, chromiumSandbox: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
+const errors = [];
+try {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, colorScheme: 'light' });
+  page.on('pageerror', (error) => errors.push(error.message));
+  // Tests exercise graceful image failures without relying on external websites.
+  await page.route('**/*', (route) => route.request().url().startsWith(origin) ? route.continue() : route.abort());
+  await page.goto(`${origin}/off-syllabus/`);
+  await page.waitForSelector('[aria-current="page"]');
+  const root = page.locator('html');
+  const light = page.getByRole('button', { name: 'Light appearance', exact: true });
+  const dark = page.getByRole('button', { name: 'Dark appearance', exact: true });
+  const system = page.getByRole('button', { name: 'System appearance', exact: true });
+  assert.equal(await root.getAttribute('data-appearance'), 'system');
+  assert.equal(await root.getAttribute('data-theme'), 'light');
+  await dark.click();
+  assert.equal(await root.getAttribute('data-theme'), 'dark');
+  await page.reload();
+  assert.equal(await root.getAttribute('data-appearance'), 'dark');
+  assert.equal(await dark.getAttribute('aria-pressed'), 'true');
+  await light.focus(); await page.keyboard.press('Enter');
+  await page.emulateMedia({ colorScheme: 'dark' });
+  assert.equal(await root.getAttribute('data-theme'), 'light');
+  await system.click();
+  assert.equal(await root.getAttribute('data-theme'), 'dark');
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.waitForFunction(() => document.documentElement.dataset.theme === 'light');
+  await page.reload();
+  assert.equal(await system.getAttribute('aria-pressed'), 'true');
+  assert.match(await page.getByRole('link', { name: 'View repository on GitHub', exact: true }).getAttribute('href'), /^https:\/\/github.com\//);
+  await page.evaluate(() => document.fonts.ready);
+  assert.match(await page.locator('body').evaluate((element) => getComputedStyle(element).fontFamily), /Manrope/);
+  assert.equal(await page.locator('.site-header .search-bar').count(), 1);
+  assert.equal(await page.locator('main .search-bar,footer,.readme-link,.site-description,.prototype-switcher').count(), 0);
+  assert.equal(await page.locator('.index-count').count(), 0);
+  assert.equal(await page.locator('.header-browse > :first-child').getAttribute('class'), 'search-bar');
+  assert.equal(await page.locator('.resource > .resource-domain').count(), 0);
+  assert.equal(await page.locator('.resource-heading > .resource-domain').count(), resourceCount);
+  assert.equal(await page.locator('.resource-thumbnail img').first().evaluate((image) => getComputedStyle(image).backgroundColor), 'rgba(0, 0, 0, 0)');
+  const radii = await page.locator('.catalog,.resource-thumbnail,.search-bar,.appearance-control,.appearance-control button,.source-link,.index-group a').evaluateAll((elements) => [...new Set(elements.map((element) => getComputedStyle(element).borderRadius))]);
+  assert.deepEqual(radii, ['12px']);
+  assert.equal(await page.locator('.resource-section:visible').count(), 1);
+  assert.equal(await page.locator('.resource').count(), resourceCount);
+  await page.locator(`[data-section-link][href="#${selectedSection.id}"]`).click();
+  await page.locator(`[id="${selectedSection.id}"]:visible`).waitFor();
+  assert.equal(await page.locator('.resource:visible').count(), selectedSection.resources.length);
+  const thumbnail = page.locator('.resource:visible [data-preview]').first();
+  await thumbnail.focus(); await page.keyboard.press('Enter');
+  await page.locator('.expanded-preview:visible').waitFor();
+  const expandedImage = page.locator('.expanded-image img');
+  if (await expandedImage.count()) {
+    await expandedImage.evaluate((image) => image.complete || new Promise((resolve) => { image.addEventListener('load', resolve, { once: true }); image.addEventListener('error', resolve, { once: true }); }));
+    if (await expandedImage.evaluate((image) => image.naturalWidth > 0)) assert.equal(await page.locator('.expanded-image .preview-fallback').isVisible(), false);
+    else assert.equal(await page.locator('.expanded-image .preview-fallback').isVisible(), true);
+  }
+  assert.equal(await thumbnail.getAttribute('aria-expanded'), 'true');
+  assert.equal(await page.locator(':focus').getAttribute('aria-label'), 'Close preview');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.locator('.expanded-preview:visible').count(), 0);
+  assert.equal(await thumbnail.getAttribute('aria-expanded'), 'false');
+  await page.locator('#resource-search').fill(initialSection.title);
+  assert.ok(await page.locator('.resource:visible').count() > 0);
+  await page.locator('#resource-search').fill('there-is-no-resource-with-this-name');
+  assert.equal(await page.locator('.empty-state:visible').count(), 1);
+  await page.locator('[data-reset-search]').click();
+  assert.equal(await page.locator('.resource:visible').count(), selectedSection.resources.length);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForFunction(() => !document.getElementById('index-menu').open);
+  assert.equal(await page.locator('#index-menu').getAttribute('open'), null);
+  await page.locator('#index-menu summary').click();
+  await page.locator(`[data-section-link][href="#${mobileSection.id}"]`).click();
+  await page.locator(`[id="${mobileSection.id}"]:visible`).waitFor();
+  assert.equal(await page.locator('.resource:visible').count(), mobileSection.resources.length);
+  assert.equal(await page.locator('#index-menu').getAttribute('open'), null);
+  for (const width of [320, 736, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Overflow at ${width}px`);
+    const heading = await page.locator('.resource-section:visible .section-heading h2').boundingBox();
+    const count = await page.locator('.resource-section:visible .resource-count').boundingBox();
+    assert.ok(Math.abs(heading.y + heading.height / 2 - count.y - count.height / 2) < 1, `Count not vertically centered at ${width}px`);
+  }
+  await page.goto(`${origin}/off-syllabus/#category-does-not-exist`);
+  await page.waitForSelector('[aria-current="page"]');
+  assert.equal(decodeURIComponent(new URL(page.url()).hash), `#${initialSection.id}`);
+  await page.locator('.page-navigation').getByRole('link', { name: 'Index', exact: true }).click();
+  await page.locator('.readme-document').waitFor();
+  assert.equal(await page.locator('.page-navigation [aria-current="page"]').innerText(), 'Index');
+  assert.equal(await page.locator('.readme-document h1').innerText(), 'Index');
+  assert.equal(await page.locator('.readme-document #table-of-contents').count(), 0);
+  assert.equal(await page.locator('.readme-document #computer-science').count(), 1);
+  await page.locator('.page-navigation').getByRole('link', { name: 'About', exact: true }).click();
+  await page.locator('.about-document').waitFor();
+  assert.equal((await page.locator('.about-document').innerText()).replace(/\s+/g, ' ').trim(), `About ${description}`.replace(/\s+/g, ' ').trim());
+  for (const width of [320, 768, 1440]) {
+    await page.setViewportSize({ width, height: 1000 });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `About overflow at ${width}px`);
+  }
+  await page.locator('#resource-search').fill('cryptography');
+  await page.locator('#resource-search').press('Enter');
+  await page.locator('.search-status:visible').waitFor();
+  assert.ok(await page.locator('.resource:visible').count() > 0);
+  assert.equal(await page.locator('#resource-search').inputValue(), 'cryptography');
+  const noScript = await browser.newPage({ javaScriptEnabled: false });
+  await noScript.goto(`${origin}/off-syllabus/`);
+  assert.equal(await noScript.locator('.resource:visible').count(), resourceCount);
+  assert.ok(await noScript.locator('.resource h3 a').first().getAttribute('href'));
+  const noStorage = await browser.newPage({ colorScheme: 'dark' });
+  await noStorage.addInitScript(() => {
+    Storage.prototype.getItem = Storage.prototype.setItem = () => { throw new Error('Storage unavailable'); };
+  });
+  await noStorage.route('**/*', (route) => route.request().url().startsWith(origin) ? route.continue() : route.abort());
+  await noStorage.goto(`${origin}/off-syllabus/`);
+  await noStorage.getByRole('button', { name: 'Light appearance', exact: true }).click();
+  assert.equal(await noStorage.locator('html').getAttribute('data-theme'), 'light');
+  assert.deepEqual(errors, []);
+  console.log('Browser checks passed: appearance defaults, overrides, persistence, OS changes, unavailable storage, font, project subpath, navigation, search, previews, keyboard, mobile, missing images, and no-JavaScript links.');
+} finally { await browser.close(); preview.close(); }

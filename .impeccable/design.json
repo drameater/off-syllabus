@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-16T05:39:07.079709+00:00",
+  "title": "Design System: Off Syllabus",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.0034 145.55)",
+          "oklch(26.43% 0.0034 145.55)",
+          "oklch(37.86% 0.0034 145.55)",
+          "oklch(49.29% 0.0034 145.55)",
+          "oklch(60.71% 0.0034 145.55)",
+          "oklch(72.14% 0.0034 145.55)",
+          "oklch(83.57% 0.0034 145.55)",
+          "oklch(95% 0.0034 145.55)"
+        ]
+      },
+      "page": {
+        "role": "neutral",
+        "displayName": "Page",
+        "tonalRamp": [
+          "oklch(15% 0.0102 131.36)",
+          "oklch(26.43% 0.0102 131.36)",
+          "oklch(37.86% 0.0102 131.36)",
+          "oklch(49.29% 0.0102 131.36)",
+          "oklch(60.71% 0.0102 131.36)",
+          "oklch(72.14% 0.0102 131.36)",
+          "oklch(83.57% 0.0102 131.36)",
+          "oklch(95% 0.0102 131.36)"
+        ]
+      },
+      "index": {
+        "role": "neutral",
+        "displayName": "Index",
+        "tonalRamp": [
+          "oklch(15% 0.0106 136.56)",
+          "oklch(26.43% 0.0106 136.56)",
+          "oklch(37.86% 0.0106 136.56)",
+          "oklch(49.29% 0.0106 136.56)",
+          "oklch(60.71% 0.0106 136.56)",
+          "oklch(72.14% 0.0106 136.56)",
+          "oklch(83.57% 0.0106 136.56)",
+          "oklch(95% 0.0106 136.56)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0376 155.68)",
+          "oklch(26.43% 0.0376 155.68)",
+          "oklch(37.86% 0.0376 155.68)",
+          "oklch(49.29% 0.0376 155.68)",
+          "oklch(60.71% 0.0376 155.68)",
+          "oklch(72.14% 0.0376 155.68)",
+          "oklch(83.57% 0.0376 155.68)",
+          "oklch(95% 0.0376 155.68)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0414 150.96)",
+          "oklch(26.43% 0.0414 150.96)",
+          "oklch(37.86% 0.0414 150.96)",
+          "oklch(49.29% 0.0414 150.96)",
+          "oklch(60.71% 0.0414 150.96)",
+          "oklch(72.14% 0.0414 150.96)",
+          "oklch(83.57% 0.0414 150.96)",
+          "oklch(95% 0.0414 150.96)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0269 138.30)",
+          "oklch(26.43% 0.0269 138.30)",
+          "oklch(37.86% 0.0269 138.30)",
+          "oklch(49.29% 0.0269 138.30)",
+          "oklch(60.71% 0.0269 138.30)",
+          "oklch(72.14% 0.0269 138.30)",
+          "oklch(83.57% 0.0269 138.30)",
+          "oklch(95% 0.0269 138.30)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0835 154.12)",
+          "oklch(26.43% 0.0835 154.12)",
+          "oklch(37.86% 0.0835 154.12)",
+          "oklch(49.29% 0.0835 154.12)",
+          "oklch(60.71% 0.0835 154.12)",
+          "oklch(72.14% 0.0835 154.12)",
+          "oklch(83.57% 0.0835 154.12)",
+          "oklch(95% 0.0835 154.12)"
+        ]
+      },
+      "accent-wash": {
+        "role": "primary",
+        "displayName": "Accent Wash",
+        "tonalRamp": [
+          "oklch(15% 0.0271 140.18)",
+          "oklch(26.43% 0.0271 140.18)",
+          "oklch(37.86% 0.0271 140.18)",
+          "oklch(49.29% 0.0271 140.18)",
+          "oklch(60.71% 0.0271 140.18)",
+          "oklch(72.14% 0.0271 140.18)",
+          "oklch(83.57% 0.0271 140.18)",
+          "oklch(95% 0.0271 140.18)"
+        ]
+      },
+      "on-accent": {
+        "role": "primary",
+        "displayName": "On Accent",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.00)",
+          "oklch(26.43% 0.0000 0.00)",
+          "oklch(37.86% 0.0000 0.00)",
+          "oklch(49.29% 0.0000 0.00)",
+          "oklch(60.71% 0.0000 0.00)",
+          "oklch(72.14% 0.0000 0.00)",
+          "oklch(83.57% 0.0000 0.00)",
+          "oklch(95% 0.0000 0.00)"
+        ]
+      },
+      "canvas-dark": {
+        "role": "neutral",
+        "displayName": "Canvas Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0205 156.57)",
+          "oklch(26.43% 0.0205 156.57)",
+          "oklch(37.86% 0.0205 156.57)",
+          "oklch(49.29% 0.0205 156.57)",
+          "oklch(60.71% 0.0205 156.57)",
+          "oklch(72.14% 0.0205 156.57)",
+          "oklch(83.57% 0.0205 156.57)",
+          "oklch(95% 0.0205 156.57)"
+        ]
+      },
+      "page-dark": {
+        "role": "neutral",
+        "displayName": "Page Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0179 155.25)",
+          "oklch(26.43% 0.0179 155.25)",
+          "oklch(37.86% 0.0179 155.25)",
+          "oklch(49.29% 0.0179 155.25)",
+          "oklch(60.71% 0.0179 155.25)",
+          "oklch(72.14% 0.0179 155.25)",
+          "oklch(83.57% 0.0179 155.25)",
+          "oklch(95% 0.0179 155.25)"
+        ]
+      },
+      "index-dark": {
+        "role": "neutral",
+        "displayName": "Index Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0285 152.59)",
+          "oklch(26.43% 0.0285 152.59)",
+          "oklch(37.86% 0.0285 152.59)",
+          "oklch(49.29% 0.0285 152.59)",
+          "oklch(60.71% 0.0285 152.59)",
+          "oklch(72.14% 0.0285 152.59)",
+          "oklch(83.57% 0.0285 152.59)",
+          "oklch(95% 0.0285 152.59)"
+        ]
+      },
+      "ink-dark": {
+        "role": "neutral",
+        "displayName": "Ink Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0196 135.83)",
+          "oklch(26.43% 0.0196 135.83)",
+          "oklch(37.86% 0.0196 135.83)",
+          "oklch(49.29% 0.0196 135.83)",
+          "oklch(60.71% 0.0196 135.83)",
+          "oklch(72.14% 0.0196 135.83)",
+          "oklch(83.57% 0.0196 135.83)",
+          "oklch(95% 0.0196 135.83)"
+        ]
+      },
+      "secondary-dark": {
+        "role": "neutral",
+        "displayName": "Secondary Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0414 140.65)",
+          "oklch(26.43% 0.0414 140.65)",
+          "oklch(37.86% 0.0414 140.65)",
+          "oklch(49.29% 0.0414 140.65)",
+          "oklch(60.71% 0.0414 140.65)",
+          "oklch(72.14% 0.0414 140.65)",
+          "oklch(83.57% 0.0414 140.65)",
+          "oklch(95% 0.0414 140.65)"
+        ]
+      },
+      "rule-dark": {
+        "role": "neutral",
+        "displayName": "Rule Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0441 149.27)",
+          "oklch(26.43% 0.0441 149.27)",
+          "oklch(37.86% 0.0441 149.27)",
+          "oklch(49.29% 0.0441 149.27)",
+          "oklch(60.71% 0.0441 149.27)",
+          "oklch(72.14% 0.0441 149.27)",
+          "oklch(83.57% 0.0441 149.27)",
+          "oklch(95% 0.0441 149.27)"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Accent Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0893 144.24)",
+          "oklch(26.43% 0.0893 144.24)",
+          "oklch(37.86% 0.0893 144.24)",
+          "oklch(49.29% 0.0893 144.24)",
+          "oklch(60.71% 0.0893 144.24)",
+          "oklch(72.14% 0.0893 144.24)",
+          "oklch(83.57% 0.0893 144.24)",
+          "oklch(95% 0.0893 144.24)"
+        ]
+      },
+      "accent-wash-dark": {
+        "role": "primary",
+        "displayName": "Accent Wash Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0507 150.14)",
+          "oklch(26.43% 0.0507 150.14)",
+          "oklch(37.86% 0.0507 150.14)",
+          "oklch(49.29% 0.0507 150.14)",
+          "oklch(60.71% 0.0507 150.14)",
+          "oklch(72.14% 0.0507 150.14)",
+          "oklch(83.57% 0.0507 150.14)",
+          "oklch(95% 0.0507 150.14)"
+        ]
+      },
+      "on-accent-dark": {
+        "role": "primary",
+        "displayName": "On Accent Dark",
+        "tonalRamp": [
+          "oklch(15% 0.0489 152.66)",
+          "oklch(26.43% 0.0489 152.66)",
+          "oklch(37.86% 0.0489 152.66)",
+          "oklch(49.29% 0.0489 152.66)",
+          "oklch(60.71% 0.0489 152.66)",
+          "oklch(72.14% 0.0489 152.66)",
+          "oklch(83.57% 0.0489 152.66)",
+          "oklch(95% 0.0489 152.66)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "Compact two-line identity."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Original gallery category headings."
+      },
+      "preview-title": {
+        "displayName": "Preview Title",
+        "purpose": "Expanded resource heading."
+      },
+      "resource-title": {
+        "displayName": "Resource Title",
+        "purpose": "Linked resource titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Base reading text."
+      },
+      "annotation": {
+        "displayName": "Annotation",
+        "purpose": "Short source annotations."
+      },
+      "navigation": {
+        "displayName": "Navigation",
+        "purpose": "Category links."
+      },
+      "domain": {
+        "displayName": "Domain",
+        "purpose": "Source metadata."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "preview-reveal",
+        "value": "180ms cubic-bezier(.16,1,.3,1)",
+        "purpose": "Reduced-motion-safe inline reveal: clip-path inset(0 0 12%) to inset(0), opacity .7 to 1, translateY(-4px) to none."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "two-column-desktop",
+        "value": "999px"
+      },
+      {
+        "name": "disclosure-and-browse-row",
+        "value": "840px"
+      },
+      {
+        "name": "phone",
+        "value": "540px"
+      },
+      {
+        "name": "header-action-row",
+        "value": "380px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary source action",
+      "kind": "button",
+      "description": "Direct source action within the inline preview.",
+      "html": "<a class=\"ds-button ds-primary\" href=\"#resource\">Open resource<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>",
+      "css": ".ds-button{font-family:var(--font-body,Manrope,ui-sans-serif,system-ui,sans-serif);font-size:14px;line-height:1.6;color:var(--ink,#22382a)}.ds-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;font-size:12px;font-weight:500;text-decoration:none;border:1px solid var(--rule,#d1decd);border-radius:var(--radius,12px);background:var(--canvas,#fbfdfb);color:var(--ink,#22382a)}.ds-button.ds-primary{background:var(--accent,#28613e);color:var(--on-accent,#fff);border-color:var(--accent,#28613e)}.ds-button:hover{filter:brightness(.95)}.ds-button svg{width:17px;height:17px}.ds-button{font-weight:500}.ds-button:focus-visible{outline:2px solid var(--accent,#28613e);outline-offset:5px}.ds-button :is(a,button,input):focus-visible{outline:2px solid var(--accent,#28613e);outline-offset:5px}",
+      "refersTo": "button-primary"
+    },
+    {
+      "name": "Secondary action",
+      "kind": "button",
+      "description": "The empty-search reset action.",
+      "html": "<button class=\"ds-button\" type=\"button\">Clear search</button>",
+      "css": ".ds-button{font-family:var(--font-body,Manrope,ui-sans-serif,system-ui,sans-serif);font-size:14px;line-height:1.6;color:var(--ink,#22382a)}.ds-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;font-size:12px;font-weight:500;text-decoration:none;border:1px solid var(--rule,#d1decd);border-radius:var(--radius,12px);background:var(--canvas,#fbfdfb);color:var(--ink,#22382a)}.ds-button.ds-primary{background:var(--accent,#28613e);color:var(--on-accent,#fff);border-color:var(--accent,#28613e)}.ds-button:hover{filter:brightness(.95)}.ds-button svg{width:17px;height:17px}.ds-button{font-weight:500;cursor:pointer}.ds-button:focus-visible{outline:2px solid var(--accent,#28613e);outline-offset:5px}.ds-button :is(a,button,input):focus-visible{outline:2px solid var(--accent,#28613e);outline-offset:5px}",
+      "refersTo": "button-secondary"
+    },
+    {
+      "name": "Header navigation and search",
+      "kind": "nav",
+      "description": "Shared header search before Index/About navigation.",
+      "html": "<div class=\"ds-header-browse\">\n          \n        <form class=\"ds-search-bar\" action=\"./\" method=\"get\" role=\"search\">\n          <label for=\"resource-search\" class=\"ds-visually-hidden\">Search all resources</label>\n          <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m16 16 4 4\"/></svg>\n          <input id=\"resource-search\" type=\"search\" name=\"q\" placeholder=\"Search resources\u2026\" autocomplete=\"off\" spellcheck=\"false\">\n          <button class=\"ds-clear-search\" type=\"button\" hidden>Clear</button>\n        </form><nav class=\"ds-page-navigation\" aria-label=\"Main navigation\"><a href=\"./index/\" aria-current=\"page\">Index</a><a href=\"./about/\" >About</a></nav>\n        </div>",
+      "css": ".ds-header-browse{font-family:var(--font-body,Manrope,ui-sans-serif,system-ui,sans-serif);font-size:14px;line-height:1.6;color:var(--ink,#22382a)}.ds-visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}.ds-header-browse{display:flex;align-items:center;gap:20px;min-width:0;flex:1}.ds-page-navigation{display:flex;align-items:center;gap:4px;flex-shrink:0}.ds-page-navigation a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 12px;border-radius:var(--radius,12px);font-size:13px;font-weight:600;text-decoration:none;color:var(--secondary,#526a57)}.ds-page-navigation a:hover,.ds-page-navigation a[aria-current=page]{background:var(--accent-wash,#dfeddc);color:var(--accent,#28613e)}.ds-search-bar{display:flex;align-items:center;gap:10px;max-width:340px;width:100%;min-width:0;margin:0;padding:0 16px;border:0;border-radius:var(--radius,12px);background:var(--index,#f0f5ee);color:var(--secondary,#526a57)}.ds-search-bar>svg{width:17px;height:17px}.ds-search-bar:focus-within{outline:1px solid var(--accent,#28613e);outline-offset:0}.ds-search-bar input{background:transparent;border:0;border-radius:0;padding:11px 0;min-width:0;width:100%;font-size:13px;outline-offset:2px}.ds-search-bar input::placeholder{color:var(--secondary,#526a57);opacity:1}.ds-search-bar input::-webkit-search-cancel-button{display:none}.ds-clear-search{font-size:12px;background:transparent;color:var(--accent,#28613e);min-height:44px;padding:4px}.ds-header-browse [hidden]{display:none!important}.ds-search-bar svg{flex-shrink:0}.ds-page-navigation a{color:var(--secondary,#526a57)}@media(max-width:840px){.ds-header-browse{gap:20px}.ds-search-bar{max-width:100%}.ds-search-bar input{font-size:16px}}@media(max-width:540px){.ds-header-browse{gap:8px}.ds-page-navigation a{padding-inline:10px;font-size:12px}.ds-search-bar{padding-inline:12px}}.ds-header-browse :is(a,button,input):focus-visible{outline:2px solid var(--accent,#28613e);outline-offset:5px}.ds-search-bar input{font-family:inherit;color:inherit}",
+      "refersTo": "search-field"
+    },
+    {
+      "name": "Category navigation",
+      "kind": "nav",
+      "description": "Original category hierarchy without sidebar counts.",
+      "html": "<nav class=\"ds-index-group\"><h2>Computer Science</h2><ul><li><a href=\"#tools\" aria-current=\"page\"><span>Tools</span></a></li></ul></nav>",
+      "css": ".ds-index-group{font-family:var(--font-body,Manrope,ui-sans-serif,system-ui,sans-serif);font-size:14px;line-height:1.6;color:var(--ink,#22382a)}.ds-index-group+.ds-index-group{margin-top:32px}.ds-index-group h2{font:750 14px/1.4 var(--font-display,Manrope,ui-sans-serif,system-ui,sans-serif);margin:0 12px 12px}.ds-index-group ul{padding:0;margin:0;list-style:none}.ds-index-group li+li{margin-top:4px}.ds-index-group a{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:10px 12px;border-radius:var(--radius,12px);text-decoration:none;font-size:12px;line-height:1.45;color:var(--secondary,#526a57)}.ds-index-group a:hover{background:var(--canvas,#fbfdfb);color:var(--ink,#22382a)}.ds-index-group a[aria-current=page]{background:var(--accent-wash,#dfeddc);color:var(--accent,#28613e);font-weight:600}.ds-index-group{padding:12px;background:var(--index,#f0f5ee)}.ds-index-group :is(a,button,input):focus-visible{outline:2px solid var(--accent,#28613e);outline-offset:5px}",
+      "refersTo": "navigation-item"
+    },
+    {
+      "name": "Resource entry",
+      "kind": "custom",
+      "description": "Unframed resource entry shown with its readable image fallback.",
+      "html": "<article class=\"ds-resource\"><button class=\"ds-resource-thumbnail ds-has-no-image\" type=\"button\" aria-label=\"Preview resource\"><span class=\"ds-preview-fallback\"><span>Source domain</span><small>Preview unavailable</small></span><span class=\"ds-thumbnail-action\">Preview<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></span></button><div class=\"ds-resource-heading\"><h3><a href=\"#resource\">Resource title<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a></h3><span class=\"ds-resource-domain\">Source domain</span></div><p class=\"ds-resource-description\">The original resource annotation.</p></article>",
+      "css": ".ds-resource{font-family:var(--font-body,Manrope,ui-sans-serif,system-ui,sans-serif);font-size:14px;line-height:1.6;color:var(--ink,#22382a)}.ds-resource{min-width:0}.ds-resource-thumbnail{display:block;position:relative;width:100%;aspect-ratio:1.6;padding:0;border:0;border-radius:var(--radius);overflow:hidden;background:transparent;text-align:left;isolation:isolate}.ds-resource-thumbnail img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}.ds-resource-thumbnail.ds-has-no-image img{display:none}.ds-preview-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:start;gap:10px;padding:20px;background:var(--accent-wash,#dfeddc);color:var(--accent,#28613e)}.ds-preview-fallback>span{font:500 clamp(16px,1.8vw,22px)/1.2 var(--font-display,Manrope,ui-sans-serif,system-ui,sans-serif);overflow-wrap:anywhere}.ds-preview-fallback small{font-size:11px;opacity:.9}.ds-thumbnail-action{display:inline-flex;align-items:center;gap:6px;position:absolute;bottom:10px;right:10px;background:var(--canvas,#fbfdfb);color:var(--ink,#22382a);font-size:11px;font-weight:500;padding:5px 8px;border-radius:var(--radius,12px);opacity:0}.ds-thumbnail-action svg{width:16px;height:16px}.ds-resource-thumbnail:hover .ds-thumbnail-action,.ds-resource-thumbnail:focus-visible .ds-thumbnail-action{opacity:1}.ds-resource-thumbnail:hover{border-color:var(--accent,#28613e)}.ds-resource h3{flex:1;min-width:0;font:750 15px/1.4 var(--font-body);letter-spacing:-.02em;margin:0;text-wrap:pretty;overflow-wrap:anywhere}.ds-resource h3 a{text-decoration:none}.ds-resource h3 svg{width:15px;height:15px;vertical-align:-2px;margin-left:4px;color:var(--accent,#28613e);opacity:0}.ds-resource h3 a:hover,.ds-resource h3 a:focus-visible{color:var(--accent,#28613e);text-decoration:underline}.ds-resource h3 a:hover svg,.ds-resource h3 a:focus-visible svg{opacity:1}.ds-resource-description{font-size:13px;color:var(--secondary,#526a57);line-height:1.8;margin:0 0 10px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.ds-resource-domain{display:block;max-width:44%;min-width:0;color:var(--secondary);font-size:11px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}.ds-expanded-image:not(.ds-has-no-image) .ds-preview-fallback{display:none}.ds-resource{max-width:340px}.ds-thumbnail-action svg{vertical-align:middle}.ds-resource-thumbnail{cursor:pointer}.ds-resource-thumbnail:focus-visible{outline:2px solid var(--accent,#28613e);outline-offset:5px}@media(pointer:coarse){.ds-thumbnail-action,.ds-resource h3 svg{opacity:1}}.ds-resource :is(a,button,input):focus-visible{outline:2px solid var(--accent,#28613e);outline-offset:5px}.ds-resource-thumbnail:not(.ds-has-no-image) .ds-preview-fallback{visibility:hidden}.ds-resource-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:14px 0 7px}",
+      "refersTo": "resource-thumbnail"
+    },
+    {
+      "name": "Inline expanded preview",
+      "kind": "custom",
+      "description": "Contained source inspection with description, source action, and close control.",
+      "html": "  <section class=\"ds-expanded-preview\" id=\"preview-panel\" aria-labelledby=\"preview-title\">\n    <div class=\"ds-expanded-image ds-has-no-image\"><span class=\"ds-preview-fallback\">No image preview is available. You can still follow the resource link.</span></div>\n    <div class=\"ds-expanded-content\">\n      <button class=\"ds-close-preview\" type=\"button\" aria-label=\"Close preview\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"m6 6 12 12M18 6 6 18\"/></svg></button>\n      <div class=\"ds-expanded-heading\"><h3 id=\"preview-title\">Resource title</h3><p class=\"ds-expanded-domain\">Source domain</p></div><p class=\"ds-expanded-description\">The full resource description.</p>\n      <a href=\"#resource\" class=\"ds-button ds-primary\" target=\"_blank\" rel=\"noopener noreferrer\">Open resource<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a>\n      <div class=\"ds-related-links\" hidden></div>\n    </div>\n  </section>\n",
+      "css": ".ds-expanded-preview{font-family:var(--font-body,Manrope,ui-sans-serif,system-ui,sans-serif);font-size:14px;line-height:1.6;color:var(--ink,#22382a)}.ds-preview-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:start;gap:10px;padding:20px;background:var(--accent-wash,#dfeddc);color:var(--accent,#28613e)}.ds-preview-fallback>span{font:500 clamp(16px,1.8vw,22px)/1.2 var(--font-display,Manrope,ui-sans-serif,system-ui,sans-serif);overflow-wrap:anywhere}.ds-preview-fallback small{font-size:11px;opacity:.9}.ds-expanded-preview{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;position:relative;background:var(--index,#f0f5ee);padding:24px;margin-bottom:32px;border-radius:var(--radius,12px)}.ds-expanded-image{min-width:0;min-height:220px;display:flex;align-items:center;justify-content:center;position:relative;border-radius:var(--radius);overflow:hidden}.ds-expanded-image img{max-width:100%;width:100%;height:280px;object-fit:contain}.ds-expanded-image.ds-has-no-image{background:var(--accent-wash,#dfeddc)}.ds-expanded-image:not(.ds-has-no-image) .ds-preview-fallback{display:none}.ds-expanded-image.ds-has-no-image img{display:none}.ds-expanded-content{position:relative;min-width:0;padding-right:12px;align-self:center}.ds-expanded-content h3{min-width:0;font:600 24px/1.15 var(--font-display);letter-spacing:-.025em;margin:0;overflow-wrap:anywhere;text-wrap:balance}.ds-expanded-description{font-size:13px;line-height:1.75;color:var(--secondary,#526a57);margin:0 0 12px;overflow-wrap:anywhere}.ds-expanded-domain{font-size:11px;color:var(--secondary);margin:0;max-width:44%;overflow-wrap:anywhere;text-align:right}.ds-close-preview{position:absolute;right:-16px;top:-8px;background:transparent;color:var(--secondary,#526a57);width:32px;height:32px;display:grid;place-items:center;border-radius:var(--radius,12px)}.ds-close-preview:hover{color:var(--ink,#22382a);background:var(--canvas,#fbfdfb)}.ds-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 16px;font-size:12px;font-weight:500;text-decoration:none;border:1px solid var(--rule,#d1decd);border-radius:var(--radius,12px);background:var(--canvas,#fbfdfb);color:var(--ink,#22382a)}.ds-button.ds-primary{background:var(--accent,#28613e);color:var(--on-accent,#fff);border-color:var(--accent,#28613e)}.ds-button:hover{filter:brightness(.95)}.ds-button svg{width:17px;height:17px}.ds-related-links{margin-top:20px;padding-top:12px;border-top:1px solid var(--rule,#d1decd);font-size:12px;color:var(--secondary,#526a57)}.ds-related-links a{display:block;padding-block:4px}.ds-expanded-preview [hidden]{display:none!important}.ds-close-preview svg{width:20px;height:20px}.ds-close-preview{border:0;cursor:pointer}@media(min-width:841px) and (max-width:999px){.ds-expanded-preview{grid-template-columns:1fr}}@media(max-width:840px){.ds-expanded-preview{gap:24px}.ds-expanded-content h3{font-size:22px}}@media(max-width:540px){.ds-expanded-preview{grid-template-columns:1fr;padding:20px}.ds-close-preview{width:44px;height:44px;right:-8px;top:-8px}}.ds-expanded-preview :is(a,button,input):focus-visible{outline:2px solid var(--accent,#28613e);outline-offset:5px}.ds-expanded-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 20px 14px 0}@media(max-width:540px){.ds-expanded-heading{margin-right:30px}}",
+      "refersTo": "expanded-preview"
+    },
+    {
+      "name": "Appearance control",
+      "kind": "button",
+      "description": "Light, Dark, and System preferences; System is the first-visit default.",
+      "html": "<div class=\"ds-appearance-control\" role=\"group\" aria-label=\"Appearance\">\n            <button type=\"button\" data-appearance=\"light\" aria-label=\"Light appearance\" aria-pressed=\"false\" title=\"Light\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4\"/></svg></button>\n            <button type=\"button\" data-appearance=\"dark\" aria-label=\"Dark appearance\" aria-pressed=\"false\" title=\"Dark\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M20.5 13.1A8.6 8.6 0 0 1 10.9 3.5a8.6 8.6 0 1 0 9.6 9.6Z\"/></svg></button>\n            <button type=\"button\" data-appearance=\"system\" aria-label=\"System appearance\" aria-pressed=\"true\" title=\"System\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M12 17v4m-4 0h8\"/></svg></button>\n          </div>",
+      "css": ".ds-appearance-control{font-family:var(--font-body,Manrope,ui-sans-serif,system-ui,sans-serif);font-size:14px;line-height:1.6;color:var(--ink,#22382a)}.ds-appearance-control{display:flex;padding:3px;background:var(--index,#f0f5ee);border-radius:var(--radius,12px)}.ds-appearance-control button{display:grid;place-items:center;width:44px;height:44px;background:transparent;color:var(--secondary,#526a57);border-radius:var(--radius,12px)}.ds-appearance-control button:hover{color:var(--ink,#22382a)}.ds-appearance-control button[aria-pressed=true]{background:var(--canvas,#fbfdfb);color:var(--accent,#28613e)}.ds-appearance-control svg{width:18px;height:18px}.ds-appearance-control{display:inline-flex}.ds-appearance-control button{border:0;cursor:pointer}.ds-appearance-control :is(a,button,input):focus-visible{outline:2px solid var(--accent,#28613e);outline-offset:5px}",
+      "refersTo": "appearance-button"
+    },
+    {
+      "name": "GitHub repository link",
+      "kind": "button",
+      "description": "Icon-only repository action visible on every viewport.",
+      "html": "<a class=\"ds-source-link\" href=\"#repository\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"View repository on GitHub\" title=\"View repository on GitHub\"><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 .75a11.25 11.25 0 0 0-3.558 21.923c.563.104.768-.244.768-.542v-2.1c-3.13.68-3.79-1.326-3.79-1.326-.512-1.3-1.25-1.646-1.25-1.646-1.022-.7.078-.686.078-.686 1.13.08 1.726 1.16 1.726 1.16 1.005 1.722 2.636 1.224 3.278.936.101-.728.393-1.224.715-1.506-2.498-.284-5.124-1.25-5.124-5.563 0-1.229.44-2.233 1.16-3.02-.116-.285-.503-1.43.11-2.98 0 0 .945-.303 3.094 1.153A10.793 10.793 0 0 1 12 6.174c.956.004 1.918.13 2.817.379 2.148-1.456 3.09-1.153 3.09-1.153.615 1.55.229 2.695.113 2.98.721.787 1.158 1.791 1.158 3.02 0 4.324-2.63 5.276-5.136 5.555.404.35.764 1.04.764 2.096v3.08c0 .3.203.65.774.541A11.25 11.25 0 0 0 12 .75Z\"/></svg></a>",
+      "css": ".ds-source-link{font-family:var(--font-body,Manrope,ui-sans-serif,system-ui,sans-serif);font-size:14px;line-height:1.6;color:var(--ink,#22382a)}.ds-source-link{display:grid;text-decoration:none;place-items:center;width:44px;height:44px;border-radius:var(--radius,12px);color:var(--ink,#22382a)}.ds-source-link:hover{background:var(--index,#f0f5ee)}.ds-source-link svg{width:23px;height:23px}.ds-source-link:focus-visible{outline:2px solid var(--accent,#28613e);outline-offset:5px}.ds-source-link :is(a,button,input):focus-visible{outline:2px solid var(--accent,#28613e);outline-offset:5px}",
+      "refersTo": "github-link"
+    },
+    {
+      "name": "Two-line wordmark",
+      "kind": "custom",
+      "description": "The compact Manrope identity with its inline SVG arrow.",
+      "html": "<div class=\"ds-wordmark\"><a href=\"#resources\" aria-label=\"Off Syllabus home\"><span>off<span class=\"ds-wordmark-dash\">\u2014</span></span><span>syllabus<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></span></a></div>",
+      "css": ".ds-wordmark{font-family:var(--font-body,Manrope,ui-sans-serif,system-ui,sans-serif);font-size:14px;line-height:1.6;color:var(--ink,#22382a)}.ds-wordmark{margin:0;padding:25px 28px;font:750 30px/.95 var(--font-display,Manrope,ui-sans-serif,system-ui,sans-serif);letter-spacing:-.04em}.ds-wordmark a{display:inline-flex;flex-direction:column;text-decoration:none}.ds-wordmark a>span{display:block;white-space:nowrap}.ds-wordmark-dash,.ds-wordmark svg{color:var(--accent,#28613e)}.ds-wordmark svg{width:29px;height:29px;margin-left:5px;vertical-align:-4px}.ds-wordmark{font:750 30px/.95 var(--font-display,Manrope,ui-sans-serif,system-ui,sans-serif);letter-spacing:-.04em}@media(max-width:840px){.ds-wordmark{font-size:28px;padding:22px 24px}}@media(max-width:540px){.ds-wordmark{font-size:27px;padding:23px 20px}.ds-wordmark svg{width:25px;height:25px;vertical-align:-3px}}.ds-wordmark :is(a,button,input):focus-visible{outline:2px solid var(--accent,#28613e);outline-offset:5px}.ds-wordmark{font:750 30px/.95 var(--font-display,Manrope,ui-sans-serif,system-ui,sans-serif);letter-spacing:-.04em}@media(max-width:840px){.ds-wordmark{font-size:28px}}@media(max-width:540px){.ds-wordmark{font-size:27px}}"
+    },
+    {
+      "name": "Reading page",
+      "kind": "custom",
+      "description": "Centered prose for resource groups on Index and README introduction paragraphs on About.",
+      "html": "<article class=\"ds-about-document\"><h1>About</h1><p>A collection of manually curated links to useful or interesting compsci/cybersecurity tools and resources. More so a map for you to explore than a reading list or a study guide. Updated as I find new things.</p></article>",
+      "css": ".ds-about-document{font-family:var(--font-body,Manrope,ui-sans-serif,system-ui,sans-serif);font-size:14px;line-height:1.6;color:var(--ink,#22382a)}.ds-readme-document,.ds-about-document{max-width:72ch;margin-inline:auto;overflow-wrap:anywhere}\n.ds-readme-document h1,.ds-about-document h1{font:650 36px/1.2 var(--font-display,Manrope,ui-sans-serif,system-ui,sans-serif);letter-spacing:-.035em;margin:0 0 24px;text-wrap:balance}\n.ds-readme-document h2{font:650 26px/1.3 var(--font-display,Manrope,ui-sans-serif,system-ui,sans-serif);letter-spacing:-.025em;margin:44px 0 20px}\n.ds-readme-document h3{font:750 18px/1.4 var(--font-display,Manrope,ui-sans-serif,system-ui,sans-serif);margin:32px 0 14px}\n.ds-readme-document p,.ds-readme-document li,.ds-about-document p{font-size:15px;line-height:1.85}\n.ds-readme-document p,.ds-about-document p{margin:0 0 20px}\n.ds-readme-document ul,.ds-readme-document ol{padding-left:24px;margin:0 0 24px}\n.ds-readme-document li+li{margin-top:12px}\n.ds-readme-document li>ul{margin-top:10px;margin-bottom:0}\n.ds-readme-document a{color:var(--accent,#28613e)}\n.ds-readme-document a:hover{text-decoration-thickness:2px}\n.ds-readme-document hr{border:0;border-top:1px solid var(--rule,#d1decd);margin:36px 0}\n.ds-readme-document :is(h1,h2,h3){scroll-margin-top:24px}\n@media(max-width:540px){.ds-readme-document h1,.ds-about-document h1{font-size:28px}.ds-readme-document h2{font-size:24px}}.ds-about-document :is(a,button,input):focus-visible{outline:2px solid var(--accent,#28613e);outline-offset:5px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Grove",
+    "overview": "Grove is the user-selected permanent system for Off Syllabus: sage surfaces, green actions, Manrope, and a consistent corner radius. The original category sidebar and unframed gallery let authentic resource previews carry the visual interest. Resource titles, annotations, and domains remain tightly grouped, with breathing room between entries.\n\nThe shared header gives the gallery, Index, and About the same wordmark, navigation, search, appearance controls, and GitHub link. Index presents the README\u2019s resource groups as a reading page without rewriting their content; About renders its introduction paragraphs with their original formatting. There is no footer, header descriptor, or sidebar link to the raw README.",
+    "keyCharacteristics": [
+      "Sage reading surfaces and green interaction states in both appearances.",
+      "Self-hosted Manrope with compact, clearly separated type roles.",
+      "One shared corner radius across every rounded surface and control.",
+      "Original categories, authentic previews, and inline resource inspection.",
+      "A shared header and sidebar across gallery and reading pages."
+    ],
+    "rules": [
+      {
+        "name": "The Green Action Rule",
+        "body": "Use the accent for action, selection, focus, and existing wordmark accents; keep reading surfaces sage and neutral.",
+        "section": "colors"
+      },
+      {
+        "name": "The Single Family Rule",
+        "body": "Preserve the Manrope hierarchy; do not introduce serif display type or ornamental monospace metadata.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Surface Rule",
+        "body": "Use tone and functional rules to separate surfaces; preserve unframed resource entries.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Radius Rule",
+        "body": "Every nonzero CSS corner radius uses the shared radius token (12px). Apply it consistently to the catalog, thumbnail, image interior, expanded panel, button, navigation item, search field, and appearance control. Do not add pill, circle, or alternate-radius surface variants.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "**Do** use Grove's sage surfaces, green actions, Manrope, and shared corner radius in both appearances.",
+      "**Do** preserve original categories, resource order, authentic previews, and inline inspection.",
+      "**Do** use the same header and category sidebar across gallery, Index, and About.",
+      "**Do** preserve the README\u2019s resource content on Index and its introduction on About, and keep source links available when images fail.",
+      "**Do** support native links, keyboard focus, readable fallbacks, and the persisted appearance preference."
+    ],
+    "donts": [
+      "**Don't** add alternative surface radii, pills, circular controls, or decorative cards around resources.",
+      "**Don't** introduce serif display type, ornamental monospace metadata, shadows, or grid entrance animations.",
+      "**Don't** replace original categories with abstract labels, invented metaphors, or a marketing hero.",
+      "**Don't** restore the removed footer, header descriptor, or raw README sidebar link."
+    ]
+  }
+}

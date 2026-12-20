@@ -1,0 +1,92 @@
+name: Build and publish the catalog
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - site/**
+      - scripts/**
+      - tests/**
+      - package.json
+      - package-lock.json
+      - .github/workflows/pages.yml
+  pull_request:
+    paths:
+      - README.md
+      - site/**
+      - scripts/**
+      - tests/**
+      - package.json
+      - package-lock.json
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+    inputs:
+      refresh_previews:
+        description: Refresh cached previews as well as new links
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Restore generated previews
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .cache/previews
+          key: previews-v1-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: previews-v1-${{ runner.os }}-
+      - name: Install capture browser
+        run: npx playwright install --with-deps chromium
+      # Ubuntu 24.04 blocks the user namespaces that Chromium's sandbox needs.
+      - name: Allow the Chromium sandbox
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Build pull request without visiting new links
+        if: github.event_name == 'pull_request'
+        run: npm run build -- --offline
+      - name: Build catalog and discover previews
+        if: github.event_name != 'pull_request'
+        run: npm run build -- ${{ inputs.refresh_previews && '--refresh' || '' }}
+      - name: Check browser behavior
+        run: npm run test:browser
+      - name: Configure Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Upload static site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
