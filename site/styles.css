@@ -3,12 +3,12 @@
 :root{
   color-scheme:light;
   --canvas:#fbfdfb;--page:#ecf0e9;--index:#f0f5ee;--raised:#fbfdfb;--ink:#22382a;--secondary:#526a57;--rule:#d1decd;
-  --accent:#28613e;--accent-wash:#dfeddc;--on-accent:#fff;
+  --accent:#28613e;--accent-wash:#dfeddc;--on-accent:#fff;--image-edge:#22382a1f;
   --radius:12px;--font-body:Manrope,ui-sans-serif,system-ui,sans-serif;--font-display:var(--font-body);
   --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-6:24px;--space-8:32px;--space-12:48px;
 }
-:root[data-theme=dark]{color-scheme:dark;--canvas:#17221b;--page:#0f1812;--index:#1f2e23;--raised:#283a2c;--ink:#edf6e9;--secondary:#a3b89f;--rule:#2f4433;--accent:#a2d5a1;--accent-wash:#2c4832;--on-accent:#16321f}
-@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--canvas:#17221b;--page:#0f1812;--index:#1f2e23;--raised:#283a2c;--ink:#edf6e9;--secondary:#a3b89f;--rule:#2f4433;--accent:#a2d5a1;--accent-wash:#2c4832;--on-accent:#16321f}}
+:root[data-theme=dark]{color-scheme:dark;--canvas:#17221b;--page:#0f1812;--index:#1f2e23;--raised:#283a2c;--ink:#edf6e9;--secondary:#a3b89f;--rule:#2f4433;--accent:#a2d5a1;--accent-wash:#2c4832;--on-accent:#16321f;--image-edge:#edf6e91f}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--canvas:#17221b;--page:#0f1812;--index:#1f2e23;--raised:#283a2c;--ink:#edf6e9;--secondary:#a3b89f;--rule:#2f4433;--accent:#a2d5a1;--accent-wash:#2c4832;--on-accent:#16321f;--image-edge:#edf6e91f}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:24px;scrollbar-color:var(--secondary) var(--page)}
@@ -78,6 +78,8 @@ main{min-width:0;padding:30px 36px 24px}
 .resource-thumbnail img{width:100%;height:100%;object-fit:cover;display:block;position:absolute;inset:0}
 .resource-thumbnail:not(.has-no-image) .preview-fallback{visibility:hidden}
 .resource-thumbnail.has-no-image img{display:none}
+/* A faint ink edge keeps pictures that match the canvas, such as white screenshots or transparent logos, from fading into it. */
+.resource-thumbnail::after{content:"";position:absolute;inset:0;border:1px solid var(--image-edge);border-radius:inherit;pointer-events:none}
 .preview-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:var(--index);color:var(--secondary);font-size:12px;text-align:center}
 .thumbnail-action{position:absolute;bottom:10px;right:10px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:600;line-height:1.5;padding:5px 10px;border-radius:var(--radius);opacity:0}
 .resource-thumbnail:hover .thumbnail-action,.resource-thumbnail:focus-visible .thumbnail-action{opacity:1}

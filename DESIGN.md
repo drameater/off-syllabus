@@ -12,6 +12,7 @@ colors:
   accent: "#28613e"
   accent-wash: "#dfeddc"
   on-accent: "#fff"
+  image-edge: "#22382a1f"
   canvas-dark: "#17221b"
   page-dark: "#0f1812"
   index-dark: "#1f2e23"
@@ -22,6 +23,7 @@ colors:
   accent-dark: "#a2d5a1"
   accent-wash-dark: "#2c4832"
   on-accent-dark: "#16321f"
+  image-edge-dark: "#edf6e91f"
 typography:
   wordmark:
     fontFamily: "Manrope, ui-sans-serif, system-ui, sans-serif"
@@ -195,6 +197,7 @@ Pale sage surfaces separate the page surround, the catalog, and the index. The d
 - **Ink:** primary reading text and typed search text.
 - **Secondary:** annotations, domains, counts, placeholders, resting navigation, resting icons, and scrollbar thumbs.
 - **Rule:** the header divider, compact-index dividers, button boundaries, and reading-page separators.
+- **Image edge:** the 1px edge inside each thumbnail. It is ink at 12% opacity in both appearances.
 
 Every text pair passes 4.5:1 in both appearances. The lowest pairs are secondary on index (5.3:1 light, 6.7:1 dark). The focus ring passes 6:1 on every surface.
 
@@ -250,7 +253,7 @@ A first visit starts at the top of the page. The gallery adds no hash to a plain
 
 ## Elevation & Depth
 
-There are no shadows. Sage tonal steps and thin rules establish depth. The catalog and sidebar have no border on wide screens. Resource entries have no card surface; image clipping defines each thumbnail. Hover fills are one tonal step lighter than the surface under them, in both appearances.
+There are no shadows. Sage tonal steps and thin rules establish depth. The catalog and sidebar have no border on wide screens. Resource entries have no card surface; image clipping defines each thumbnail. A 1px image edge lines the inside of each thumbnail, so pictures that match the canvas keep their shape: white screenshots in the light appearance, and transparent or dark pictures in the dark appearance. The edge is translucent ink, so it is faint on every picture. Hover fills are one tonal step lighter than the surface under them, in both appearances.
 
 **Focus.** Keyboard focus uses a 2px accent outline with a 3px offset. The search field shows one ring around the whole field; the ring moves to Clear when Clear has keyboard focus. Close uses a tight ring so that it stays inside the panel. The main pane's ring sits inside the pane, because the pane touches the frame edge. The section heading and the main pane show a ring when they receive keyboard focus, so focus is never lost from view. Panes keep 8px of scroll padding so that a focused item at an edge shows its whole ring.
 
