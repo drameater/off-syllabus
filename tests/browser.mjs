@@ -84,27 +84,45 @@ try {
   assert.equal(await page.locator('.empty-state:visible').count(), 1);
   await page.locator('[data-reset-search]').click();
   assert.equal(await page.locator('.resource:visible').count(), selectedSection.resources.length);
-  // Choosing a section updates the gallery in place. It must not scroll the page.
+  // On wide screens the frame is fixed to the window. The index and the gallery scroll inside it; the page never scrolls.
   const longSection = sections.reduce((longest, section) => section.resources.length > longest.resources.length ? section : longest);
-  const shortSection = sections.find((section) => section !== longSection && section !== selectedSection && section.resources.length);
+  const shortSection = sections.filter((section) => section !== longSection && section !== selectedSection && section.resources.length).reduce((shortest, section) => section.resources.length < shortest.resources.length ? section : shortest);
   await page.setViewportSize({ width: 1440, height: 700 });
-  await page.evaluate(() => window.scrollTo(0, 0));
+  const gallery = page.locator('main');
+  const frame = () => page.locator('.catalog').evaluate((catalog) => { const { x, y, width, height } = catalog.getBoundingClientRect(); return { x, y, width, height }; });
   // A DOM click, so Playwright does not scroll the link into view first.
-  await page.locator(`[data-section-link][href="#${longSection.id}"]`).evaluate((link) => link.click());
-  await page.locator(`[id="${longSection.id}"]:visible`).waitFor();
-  assert.ok(await page.evaluate(() => document.documentElement.scrollHeight > innerHeight + 200), 'The longest section must make the page scrollable');
-  assert.equal(await page.evaluate(() => scrollY), 0, 'Choosing a section scrolled the page');
+  const choose = async (section) => {
+    await page.locator(`[data-section-link][href="#${section.id}"]`).evaluate((link) => link.click());
+    await page.locator(`[id="${section.id}"]:visible`).waitFor();
+  };
+  await choose(shortSection);
+  const shortFrame = await frame();
+  await choose(longSection);
+  assert.deepEqual(await frame(), shortFrame, 'The frame moved or changed size');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight), 'The page scrolls');
+  assert.ok(await gallery.evaluate((main) => main.scrollHeight > main.clientHeight + 200), 'The longest section must overflow the gallery for this check');
+  assert.equal(await gallery.evaluate((main) => main.scrollTop), 0, 'Choosing a section scrolled the gallery');
   assert.equal(await page.evaluate(() => document.activeElement.closest('.resource-section')?.id), longSection.id);
+  // With nothing focused, as on first load, the scroll keys still scroll the gallery.
+  await page.evaluate(() => document.activeElement.blur());
+  await page.keyboard.press('PageDown');
+  await page.waitForFunction(() => document.querySelector('main').scrollTop > 0);
+  await page.keyboard.press('Home');
+  await page.waitForFunction(() => document.querySelector('main').scrollTop === 0);
   await page.goBack();
-  await page.locator(`[id="${selectedSection.id}"]:visible`).waitFor();
-  assert.equal(await page.locator(`[data-section-link][href="#${selectedSection.id}"]`).getAttribute('aria-current'), 'page');
+  await page.locator(`[id="${shortSection.id}"]:visible`).waitFor();
+  assert.equal(await page.locator(`[data-section-link][href="#${shortSection.id}"]`).getAttribute('aria-current'), 'page');
   await page.goForward();
   await page.locator(`[id="${longSection.id}"]:visible`).waitFor();
-  // After scrolling past a section's start, the next section must start on screen.
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await page.locator(`[data-section-link][href="#${shortSection.id}"]`).evaluate((link) => link.click());
-  await page.locator(`[id="${shortSection.id}"]:visible`).waitFor();
-  assert.ok(await page.locator(`[id="${shortSection.id}"]`).evaluate((section) => { const top = section.getBoundingClientRect().top; return top >= 0 && top < innerHeight; }), 'The new section starts off screen');
+  // After scrolling past a section's start, the next section must start in view.
+  await gallery.evaluate((main) => { main.scrollTop = main.scrollHeight; });
+  await choose(shortSection);
+  assert.ok(await page.locator(`[id="${shortSection.id}"]`).evaluate((section) => { const main = section.closest('main'); const top = section.getBoundingClientRect().top - main.getBoundingClientRect().top; return top >= 0 && top < main.clientHeight; }), 'The new section starts out of view');
+  // On a short window, every index link stays reachable without scrolling the page.
+  const lastLink = page.locator('[data-section-link]').last();
+  await lastLink.evaluate((link) => link.scrollIntoView({ block: 'nearest' }));
+  assert.ok(await lastLink.evaluate((link) => link.getBoundingClientRect().bottom <= innerHeight), 'The last index link cannot be reached');
+  assert.equal(await page.evaluate(() => scrollY), 0, 'Reaching the last index link scrolled the page');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForFunction(() => !document.getElementById('index-menu').open);
   assert.equal(await page.locator('#index-menu').getAttribute('open'), null);
@@ -129,6 +147,9 @@ try {
   assert.equal(await page.locator('.readme-document h1').innerText(), 'Index');
   assert.equal(await page.locator('.readme-document #table-of-contents').count(), 0);
   assert.equal(await page.locator('.readme-document #computer-science').count(), 1);
+  await page.evaluate(() => document.activeElement.blur());
+  await page.keyboard.press('PageDown');
+  await page.waitForFunction(() => document.querySelector('main').scrollTop > 0);
   await page.locator('.page-navigation').getByRole('link', { name: 'About', exact: true }).click();
   await page.locator('.about-document').waitFor();
   assert.equal((await page.locator('.about-document').innerText()).replace(/\s+/g, ' ').trim(), `About ${description}`.replace(/\s+/g, ' ').trim());

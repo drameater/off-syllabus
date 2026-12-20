@@ -47,7 +47,6 @@ svg{width:20px;height:20px;flex-shrink:0;vertical-align:middle}
 .source-link svg{width:23px;height:23px}
 .catalog-layout{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100svh - 170px)}
 .index-panel{background:var(--index);border-right:0;padding:30px 16px;display:flex;flex-direction:column;gap:40px;align-items:stretch}
-.index-panel details{position:sticky;top:24px}
 .index-panel summary{display:none}
 .index-group+.index-group{margin-top:32px}
 .index-group h2{font:750 14px/1.4 var(--font-display);margin:0 12px 12px}
@@ -124,7 +123,18 @@ main{min-width:0;padding:30px 36px 24px}
   .index-panel{padding-inline:12px}
 }
 @media(min-width:841px) and (max-width:999px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.expanded-preview{grid-template-columns:1fr}.expanded-image img{height:240px}}
+/* Wide screens: the frame fills the window and never moves. The index and the gallery scroll inside it. */
+@media(min-width:841px){
+  body{height:100svh;overflow:hidden}
+  .catalog{display:flex;flex-direction:column;height:100%}
+  .site-header{flex-shrink:0}
+  .catalog-layout{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+  .index-panel,main{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  .index-panel{scrollbar-width:thin}
+  main{scrollbar-gutter:stable;scroll-padding-top:30px}
+}
 @media(max-width:840px){
+  html{scrollbar-gutter:stable}
   body{padding:16px}
   .catalog-layout{display:block;min-height:0}
   .site-header{grid-template-columns:180px minmax(0,1fr);min-height:108px}
@@ -133,7 +143,6 @@ main{min-width:0;padding:30px 36px 24px}
   .header-actions{grid-column:2;grid-row:1;justify-self:end;margin-right:24px}
   .header-browse{grid-column:1/-1;grid-row:2;padding:0 24px 24px;gap:20px}
   .index-panel{padding:0 24px;border-right:0;border-bottom:1px solid var(--rule);gap:0}
-  .index-panel details{position:static}
   .index-panel summary{display:flex;align-items:center;justify-content:space-between;min-height:54px;font-size:13px;font-weight:500;list-style:none}
   .index-panel summary::-webkit-details-marker{display:none}
   .index-panel details[open] summary svg{transform:rotate(180deg)}

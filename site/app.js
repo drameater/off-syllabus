@@ -105,12 +105,18 @@ function setSection({ focus = false } = {}) {
   }
 }
 
-// Keep the page where it is. Scroll only if the reader has already scrolled past the section's start.
+// On wide screens the gallery scrolls inside the frame. On phones the page scrolls.
+const gallery = document.getElementById('resources');
+const galleryScroller = () => getComputedStyle(gallery).overflowY === 'visible' ? document.scrollingElement : gallery;
+
+// Keep the view where it is. Scroll only if the reader has already scrolled past the section's start.
 function revealSectionStart(section) {
-  const top = section.getBoundingClientRect().top;
-  if (top >= 0) return;
-  const padding = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
-  window.scrollBy({ top: top - padding, behavior: 'instant' });
+  const scroller = galleryScroller();
+  const viewTop = scroller === document.scrollingElement ? 0 : scroller.getBoundingClientRect().top;
+  const offset = section.getBoundingClientRect().top - viewTop;
+  if (offset >= 0) return;
+  const padding = parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0;
+  scroller.scrollBy({ top: offset - padding, behavior: 'instant' });
 }
 
 const normalize = (value) => value.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase();
