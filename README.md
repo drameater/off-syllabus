@@ -89,7 +89,6 @@ A collection of manually curated links to useful or interesting compsci/cybersec
 ### Benchmarks & Leaderboards
 
 - [Artificial Analysis](https://artificialanalysis.ai/) - Independent benchmarks for AI models and coding-agent harnesses. Compares models and API providers on intelligence, price, speed, and latency, and ranks harness-plus-model setups on coding tasks by score, cost, and run time.
-- [Harness Leaderboard](https://huggingface.co/spaces/harness-hub/harness-leaderboard) - Runs the same open-weight models in more than a dozen coding-agent harnesses to show how much the harness changes results. Every run is public.
 - [OpenRouter Rankings](https://openrouter.ai/rankings) - Ranks models by real-world use, measured in weekly token volume through OpenRouter's API.
 - [METR Time Horizons](https://metr.org/time-horizons/) - Tracks how long a task frontier AI agents can complete, measured in human working time, and how fast that length grows.
 
