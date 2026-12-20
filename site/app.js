@@ -36,7 +36,8 @@ function openPreview(resource, button, keyboard) {
   section.querySelector('.preview-slot').append(panel);
   const figure = panel.querySelector('.expanded-image');
   figure.replaceChildren();
-  figure.classList.toggle('has-no-image', !resource.preview);
+  // A thumbnail that already failed shows the fallback at once; the image still gets one more try.
+  figure.classList.toggle('has-no-image', !resource.preview || button.classList.contains('has-no-image'));
   const fallback = document.createElement('span');
   fallback.className = 'preview-fallback';
   fallback.textContent = 'No image preview is available. You can still follow the resource link.';
@@ -49,7 +50,7 @@ function openPreview(resource, button, keyboard) {
     // Shape the image element like the picture. The thumbnail usually knows the shape already, so nothing moves on load.
     const shape = (source) => { if (source?.naturalWidth) image.style.setProperty('--ratio', source.naturalWidth / source.naturalHeight); };
     shape(button.querySelector('img'));
-    image.addEventListener('load', () => shape(image), { once: true });
+    image.addEventListener('load', () => { shape(image); figure.classList.remove('has-no-image'); }, { once: true });
     figure.append(image);
     watchImage(image, figure);
   }
@@ -148,6 +149,8 @@ function filterResources() {
   });
   links.forEach((link) => link.removeAttribute('aria-current'));
   searchStatus.hidden = false;
+  // The empty state says the same thing in view. Keep the status for screen readers only.
+  searchStatus.classList.toggle('visually-hidden', total === 0);
   searchStatus.textContent = `${total} ${total === 1 ? 'resource' : 'resources'} found for “${query}”.`;
   emptyState.hidden = total !== 0;
 }
