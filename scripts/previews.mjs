@@ -91,14 +91,19 @@ async function discover(url) {
   return extractMetadata(decoder.decode(Buffer.concat(chunks)), response.url || url);
 }
 
+/** Returns true for an image that browsers will show on this site, or the reason it is not usable. */
 async function usableImage(url) {
-  if (!url) return false;
+  if (!url) return 'no preview image';
   try {
     const response = await fetchPublic(url, { headers: { Range: 'bytes=0-1023' } });
     const type = response.headers.get('content-type')?.split(';')[0];
+    // Browsers refuse to show an image on other sites when its server sends this policy.
+    const policy = response.headers.get('cross-origin-resource-policy')?.trim().toLowerCase();
     await response.body?.cancel();
-    return ['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/svg+xml', 'image/avif'].includes(type);
-  } catch { return false; }
+    if (!['image/png', 'image/jpeg', 'image/webp', 'image/gif', 'image/svg+xml', 'image/avif'].includes(type)) return `preview image is ${type || 'not an image'}`;
+    if (policy === 'same-origin' || policy === 'same-site') return `preview image has Cross-Origin-Resource-Policy: ${policy}`;
+    return true;
+  } catch (failure) { return `preview image failed: ${failure.message}`; }
 }
 
 /** Returns why a rendered page cannot be a preview, or null when it can. */
@@ -133,8 +138,9 @@ export async function collectPreviews(resources, { cacheDir, network = true, ref
     let pageIssue;
     let captureIssue = screenshots ? undefined : 'screenshots off';
     try { metadata = await discoverUrl(url); } catch (failure) { pageIssue = failure.cause?.code ? `${failure.message} (${failure.cause.code})` : failure.message; }
-    if (metadata.image && await validateImage(metadata.image)) result = { kind: 'image', image: metadata.image, imageAlt: metadata.imageAlt ?? '' };
-    else pageIssue ??= metadata.image ? 'preview image is not usable' : 'no preview image';
+    const imageCheck = metadata.image ? await validateImage(metadata.image) : 'no preview image';
+    if (imageCheck === true) result = { kind: 'image', image: metadata.image, imageAlt: metadata.imageAlt ?? '' };
+    else pageIssue ??= typeof imageCheck === 'string' ? imageCheck : 'preview image is not usable';
     if (!result && screenshots) {
       let page;
       try {
@@ -154,7 +160,7 @@ export async function collectPreviews(resources, { cacheDir, network = true, ref
         if (blocked) throw new Error(blocked);
         const renderedMeta = extractMetadata(rendered.html.slice(0, MAX_HTML_BYTES), rendered.url);
         metadata = { ...metadata, title: metadata.title || renderedMeta.title, description: metadata.description || renderedMeta.description };
-        if (renderedMeta.image && await validateImage(renderedMeta.image)) result = { kind: 'image', image: renderedMeta.image, imageAlt: renderedMeta.imageAlt };
+        if (renderedMeta.image && await validateImage(renderedMeta.image) === true) result = { kind: 'image', image: renderedMeta.image, imageAlt: renderedMeta.imageAlt };
         else {
           const file = `screenshots/${digest(url)}.jpg`;
           await page.screenshot({ path: path.join(cacheDir, file), type: 'jpeg', quality: 72, fullPage: false, timeout: 7000, animations: 'disabled' });

@@ -61,6 +61,31 @@ test('page discovery asks for HTML, so a site that varies its response by Accept
   }
 });
 
+test('an image that forbids use on other sites is not used, because browsers will not show it', async () => {
+  const cacheDir = await mkdtemp(path.join(os.tmpdir(), 'off-syllabus-corp-'));
+  const realFetch = globalThis.fetch;
+  const policies = { 'https://example.org/same-origin.png': 'same-origin', 'https://example.org/same-site.png': 'same-site', 'https://example.org/open.png': 'cross-origin', 'https://example.org/plain.png': null };
+  globalThis.fetch = async (url) => {
+    const page = url.match(/^https:\/\/example\.org\/(\w[\w-]*)$/)?.[1];
+    if (page) return new Response(`<meta property="og:image" content="/${page}.png">`, { headers: { 'content-type': 'text/html' } });
+    const policy = policies[url];
+    return new Response('png', { headers: { 'content-type': 'image/png', ...(policy ? { 'cross-origin-resource-policy': policy } : {}) } });
+  };
+  const lines = [];
+  try {
+    const pages = ['same-origin', 'same-site', 'open', 'plain'].map((name) => ({ url: `https://example.org/${name}` }));
+    const result = await collectPreviews(pages, { cacheDir, screenshots: false, now: 1000, log: (line) => lines.push(line) });
+    assert.equal(result['https://example.org/same-origin'].kind, 'text');
+    assert.equal(result['https://example.org/same-site'].kind, 'text');
+    assert.equal(result['https://example.org/open'].kind, 'image');
+    assert.equal(result['https://example.org/plain'].kind, 'image');
+    assert.match(lines.join('\n'), /same-origin — .*Cross-Origin-Resource-Policy: same-origin/);
+  } finally {
+    globalThis.fetch = realFetch;
+    await rm(cacheDir, { recursive: true, force: true });
+  }
+});
+
 test('the build log names each link without a preview image and gives the reason', async () => {
   const cacheDir = await mkdtemp(path.join(os.tmpdir(), 'off-syllabus-log-'));
   const lines = [];
