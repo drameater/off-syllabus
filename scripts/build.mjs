@@ -17,7 +17,7 @@ function titleHtml(title) {
 }
 
 function previewHtml(resource) {
-  const fallback = '<span class="preview-fallback" aria-hidden="true">Preview unavailable</span>';
+  const fallback = '<span class="preview-fallback" aria-hidden="true">No image available</span>';
   return `${fallback}${resource.preview ? `<img src="${e(resource.preview.src)}" alt="" width="640" height="400" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : ''}`;
 }
 

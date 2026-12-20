@@ -40,7 +40,7 @@ function openPreview(resource, button, keyboard) {
   figure.classList.toggle('has-no-image', !resource.preview || button.classList.contains('has-no-image'));
   const fallback = document.createElement('span');
   fallback.className = 'preview-fallback';
-  fallback.textContent = 'Preview unavailable';
+  fallback.textContent = 'No image available';
   figure.append(fallback);
   if (resource.preview) {
     const image = new Image();
@@ -153,6 +153,18 @@ function revealPanel() {
   if (distance) scroller.scrollBy({ top: distance, behavior: 'instant' });
 }
 
+// After a deep link, Back, or Forward, show the current link in the index. A click needs no help:
+// the reader sees the link they click, so choosing a section there scrolls nothing.
+function revealCurrentLink() {
+  const link = links.find((item) => item.hasAttribute('aria-current'));
+  const index = document.querySelector('.index-panel');
+  if (!link || getComputedStyle(index).overflowY === 'visible') return;
+  const view = index.getBoundingClientRect();
+  const box = link.getBoundingClientRect();
+  if (box.top < view.top + 8) index.scrollBy({ top: box.top - view.top - 8, behavior: 'instant' });
+  else if (box.bottom > view.bottom - 8) index.scrollBy({ top: box.bottom - view.bottom + 8, behavior: 'instant' });
+}
+
 // Keyboard focus must stay visible. Scroll only when a focused Close is outside the view.
 function keepCloseInView() {
   const close = panel.querySelector('.close-preview');
@@ -215,6 +227,7 @@ panel.querySelector('.close-preview').addEventListener('click', () => closePrevi
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && !panel.hidden) { event.preventDefault(); closePreview({ restoreFocus: true }); }
 });
-window.addEventListener('hashchange', () => setSection({ focus: true }));
+window.addEventListener('hashchange', () => { setSection({ focus: true }); revealCurrentLink(); });
 setSection();
+revealCurrentLink();
 if (initialQuery) { search.value = initialQuery; filterResources(); }

@@ -43,7 +43,8 @@ svg{width:20px;height:20px;flex-shrink:0;vertical-align:middle}
 .appearance-control{display:flex;padding:3px;background:var(--index);border-radius:var(--radius)}
 .appearance-control button{display:grid;place-items:center;position:relative;width:44px;height:38px;background:transparent;color:var(--secondary);border-radius:var(--radius)}
 .appearance-control button::after{content:"";position:absolute;inset:-3px 0}
-.appearance-control button[aria-pressed=true]{background:var(--raised);color:var(--accent)}
+.appearance-control button[aria-pressed=true]{background:var(--accent-wash);color:var(--accent)}
+.appearance-control button[aria-pressed=true] svg{stroke-width:2}
 .appearance-control svg{width:18px;height:18px}
 .source-link svg{width:21px;height:21px}
 .catalog-layout{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:calc(100svh - 170px)}
@@ -78,7 +79,7 @@ main{min-width:0;padding:30px 36px 24px}
 .resource-thumbnail:not(.has-no-image) .preview-fallback{visibility:hidden}
 .resource-thumbnail.has-no-image img{display:none}
 .preview-fallback{position:absolute;inset:0;display:grid;place-items:center;padding:20px;background:var(--index);color:var(--secondary);font-size:12px;text-align:center}
-.thumbnail-action{position:absolute;bottom:10px;right:10px;background:var(--canvas);color:var(--ink);font-size:12px;font-weight:500;line-height:1.5;padding:5px 10px;border-radius:var(--radius);opacity:0}
+.thumbnail-action{position:absolute;bottom:10px;right:10px;background:var(--accent);color:var(--on-accent);font-size:12px;font-weight:600;line-height:1.5;padding:5px 10px;border-radius:var(--radius);opacity:0}
 .resource-thumbnail:hover .thumbnail-action,.resource-thumbnail:focus-visible .thumbnail-action{opacity:1}
 .resource-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:14px 0 7px}
 .resource h3{flex:1;min-width:0;font:750 15px/1.4 var(--font-body);letter-spacing:-.02em;margin:0;text-wrap:pretty;overflow-wrap:anywhere}
@@ -95,8 +96,7 @@ main{min-width:0;padding:30px 36px 24px}
 .expanded-image{min-width:0;display:flex;align-items:center;justify-content:center;position:relative;border-radius:var(--radius);overflow:hidden}
 /* The image element takes the picture's own shape, so the shared radius clips the picture itself. */
 .expanded-image img{display:block;width:min(100%,calc(var(--image-height)*var(--ratio,1.6)));aspect-ratio:var(--ratio,1.6);border-radius:var(--radius)}
-.expanded-image.has-no-image{min-height:220px}
-.expanded-image .preview-fallback{background:var(--canvas)}
+.expanded-image .preview-fallback{position:static;width:min(100%,calc(var(--image-height)*1.6));aspect-ratio:1.6;border-radius:var(--radius);background:var(--canvas)}
 .expanded-image:not(.has-no-image) .preview-fallback{display:none}
 .expanded-image.has-no-image img{display:none}
 .expanded-content{min-width:0;padding-right:28px;align-self:center}
@@ -138,6 +138,9 @@ main{min-width:0;padding:30px 36px 24px}
   body{height:100svh;overflow:hidden}
   .catalog{display:flex;flex-direction:column;height:100%}
   .site-header{flex-shrink:0}
+  /* The header reserves the same scrollbar gutter as the main pane, so their right edges agree. The GitHub mark sits on that edge. */
+  .header-content{overflow:hidden;scrollbar-gutter:stable;scrollbar-width:thin}
+  .source-link{margin-right:-11px}
   .catalog-layout{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
   .index-panel,main{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--secondary) transparent;scroll-padding-block:8px}
   main{scrollbar-gutter:stable;scroll-padding-top:30px;border-bottom-right-radius:var(--radius)}
@@ -165,7 +168,7 @@ main{min-width:0;padding:30px 36px 24px}
   main{padding:24px}
   .resource-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
   .search-bar{max-width:100%}
-  .search-bar input{font-size:16px}
+  .search-bar input{font-size:16px;line-height:22px}
   .section-heading{margin-bottom:24px}
   .expanded-preview{gap:24px}
   .expanded-content h3{font-size:22px}
@@ -194,7 +197,6 @@ main{min-width:0;padding:30px 36px 24px}
   .expanded-preview{grid-template-columns:1fr;padding:20px}
   .expanded-content{position:relative;padding-right:0}
   .expanded-heading{margin-right:40px}
-  .expanded-image.has-no-image{min-height:160px}
   .close-preview{right:-10px;top:-10px;width:44px;height:44px}
 }
 @media(max-width:380px){
