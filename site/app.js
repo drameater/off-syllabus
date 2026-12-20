@@ -161,7 +161,10 @@ function revealCurrentLink() {
   if (!link || getComputedStyle(index).overflowY === 'visible') return;
   const view = index.getBoundingClientRect();
   const box = link.getBoundingClientRect();
-  if (box.top < view.top + 8) index.scrollBy({ top: box.top - view.top - 8, behavior: 'instant' });
+  // The first link of a group comes into view together with its group heading.
+  const first = !link.closest('li').previousElementSibling;
+  const start = first ? link.closest('.index-group').getBoundingClientRect().top - 30 : box.top - 8;
+  if (start < view.top) index.scrollBy({ top: start - view.top, behavior: 'instant' });
   else if (box.bottom > view.bottom - 8) index.scrollBy({ top: box.bottom - view.bottom + 8, behavior: 'instant' });
 }
 
