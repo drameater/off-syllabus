@@ -43,6 +43,37 @@ test('a failed refresh preserves a good preview and removing a README URL prunes
   } finally { await rm(cacheDir, { recursive: true, force: true }); }
 });
 
+test('page discovery asks for HTML, so a site that varies its response by Accept header returns its preview image', async () => {
+  const cacheDir = await mkdtemp(path.join(os.tmpdir(), 'off-syllabus-accept-'));
+  const realFetch = globalThis.fetch;
+  // Like chatgpt.com: an HTML request gets the page with metadata; any other request gets an app shell.
+  globalThis.fetch = async (url, options = {}) => {
+    const wantsHtml = new Headers(options.headers).get('accept')?.includes('text/html');
+    return new Response(wantsHtml ? '<title>Pricing</title><meta property="og:image" content="/card.png">' : '<title>App</title>', { headers: { 'content-type': 'text/html' } });
+  };
+  try {
+    const result = await collectPreviews([{ url: 'https://example.org/pricing' }], { cacheDir, screenshots: false, now: 1000, log: () => {}, validateImage: async () => true });
+    assert.equal(result['https://example.org/pricing'].kind, 'image');
+    assert.equal(result['https://example.org/pricing'].image, 'https://example.org/card.png');
+  } finally {
+    globalThis.fetch = realFetch;
+    await rm(cacheDir, { recursive: true, force: true });
+  }
+});
+
+test('the build log names each link without a preview image and gives the reason', async () => {
+  const cacheDir = await mkdtemp(path.join(os.tmpdir(), 'off-syllabus-log-'));
+  const lines = [];
+  const pages = { 'https://blocked.example/': () => { throw new Error('HTTP 403'); }, 'https://plain.example/': () => ({ title: 'Plain' }), 'https://good.example/': () => ({ image: 'https://good.example/card.png' }) };
+  try {
+    await collectPreviews(Object.keys(pages).map((url) => ({ url })), { cacheDir, screenshots: false, now: 1000, log: (line) => lines.push(line), discoverUrl: async (url) => pages[url](), validateImage: async () => true });
+    const log = lines.join('\n');
+    assert.match(log, /https:\/\/blocked\.example\/.*HTTP 403/);
+    assert.match(log, /https:\/\/plain\.example\/.*no preview image/);
+    assert.doesNotMatch(log, /good\.example/);
+  } finally { await rm(cacheDir, { recursive: true, force: true }); }
+});
+
 test('missing screenshot files are retried, and an unavailable browser does not fail publication', async () => {
   const cacheDir = await mkdtemp(path.join(os.tmpdir(), 'off-syllabus-capture-'));
   try {

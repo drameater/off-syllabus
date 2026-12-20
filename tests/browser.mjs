@@ -5,6 +5,11 @@ import { readFile } from 'node:fs/promises';
 import { parseReadme } from '../scripts/catalog.mjs';
 import { readmePages } from '../scripts/readme.mjs';
 import { parseFragment } from 'parse5';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { collectPreviews } from '../scripts/previews.mjs';
 
 const catalog = parseReadme(await readFile(new URL('../README.md', import.meta.url), 'utf8'));
 const sections = catalog.flatMap((group) => group.sections);
@@ -18,7 +23,8 @@ const description = nodeText(parseFragment(readmePages(await readFile(new URL('.
 const preview = startServer({ port: 0, basePath: '/off-syllabus/' });
 await new Promise((resolve) => preview.server.on('listening', resolve));
 const origin = `http://127.0.0.1:${preview.server.address().port}`;
-const browser = await chromium.launch({ headless: true, chromiumSandbox: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) });
+const launchOptions = { headless: true, chromiumSandbox: true, ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {}) };
+const browser = await chromium.launch(launchOptions);
 const errors = [];
 try {
   const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, colorScheme: 'light' });
@@ -187,5 +193,32 @@ try {
   await noStorage.getByRole('button', { name: 'Light appearance', exact: true }).click();
   assert.equal(await noStorage.locator('html').getAttribute('data-theme'), 'light');
   assert.deepEqual(errors, []);
-  console.log('Browser checks passed: appearance defaults, overrides, persistence, OS changes, unavailable storage, font, project subpath, navigation, search, previews, keyboard, mobile, missing images, and no-JavaScript links.');
+
+  // Preview capture. One page hides its body while it loads, as some real sites do; it must still get a screenshot.
+  // The other page is blocked; the build log must say why. Capture refuses private addresses, so a resolver rule
+  // sends a public-looking host name to the local test server.
+  const capturePages = http.createServer((request, response) => {
+    if (request.url === '/slow') {
+      response.writeHead(200, { 'Content-Type': 'text/html' });
+      response.end('<!doctype html><title>Slow reveal</title><style>body{visibility:hidden}</style><h1>Preview capture check</h1><p>This page hides its body while it loads.</p><script>setTimeout(() => { document.body.style.visibility = "visible"; }, 2500)</script>');
+      return;
+    }
+    response.writeHead(403, { 'Content-Type': 'text/html' });
+    response.end('<!doctype html><title>Just a moment...</title><p>Checking your browser before you can see this page.</p>');
+  });
+  await new Promise((resolve) => capturePages.listen(0, '127.0.0.1', resolve));
+  const captureOrigin = `http://preview-check.example:${capturePages.address().port}`;
+  const captureDir = await mkdtemp(path.join(os.tmpdir(), 'off-syllabus-capture-'));
+  const captureLog = [];
+  try {
+    const captured = await collectPreviews([{ url: `${captureOrigin}/slow` }, { url: `${captureOrigin}/blocked` }], {
+      cacheDir: captureDir, log: (line) => captureLog.push(line), discoverUrl: async () => ({}),
+      browserFactory: () => chromium.launch({ ...launchOptions, args: ['--host-resolver-rules=MAP preview-check.example 127.0.0.1'] }),
+    });
+    assert.equal(captured[`${captureOrigin}/slow`].kind, 'screenshot', captureLog.join('\n'));
+    assert.equal(captured[`${captureOrigin}/blocked`].kind, 'text');
+    assert.match(captureLog.join('\n'), /\/blocked.*HTTP 403/);
+  } finally { capturePages.close(); await rm(captureDir, { recursive: true, force: true }); }
+
+  console.log('Browser checks passed: appearance defaults, overrides, persistence, OS changes, unavailable storage, font, project subpath, navigation, search, previews, keyboard, mobile, missing images, no-JavaScript links, and preview capture.');
 } finally { await browser.close(); preview.close(); }

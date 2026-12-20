@@ -6,6 +6,8 @@ import { digest, publicUrl, previewKey } from './catalog.mjs';
 
 const DAY = 86_400_000;
 const MAX_HTML_BYTES = 2_000_000;
+const MIN_PAGE_TEXT = 35;
+const ACCESS_CHECK = /just a moment|attention required|access denied|403 forbidden|404 not found|page not found|checking your browser|verify you are human/i;
 
 export async function mapConcurrent(values, concurrency, operation) {
   const results = new Array(values.length);
@@ -68,7 +70,8 @@ async function fetchPublic(url, options = {}, redirects = 0) {
 }
 
 async function discover(url) {
-  const response = await fetchPublic(url);
+  // Some sites, such as chatgpt.com, send an app shell without metadata unless the request asks for HTML.
+  const response = await fetchPublic(url, { headers: { Accept: 'text/html,application/xhtml+xml;q=0.9,*/*;q=0.8' } });
   if (!response.headers.get('content-type')?.includes('html')) { await response.body?.cancel(); throw new Error('Source is not HTML'); }
   const reader = response.body.getReader();
   const chunks = [];
@@ -98,8 +101,13 @@ async function usableImage(url) {
   } catch { return false; }
 }
 
-function blockedPage(title, body, status) {
-  return status >= 400 || body.trim().length < 35 || /just a moment|attention required|access denied|403 forbidden|404 not found|page not found|checking your browser|verify you are human/i.test(title);
+/** Returns why a rendered page cannot be a preview, or null when it can. */
+function blockReason(title, body, status) {
+  const shown = title.trim().slice(0, 60);
+  if (status >= 400) return `HTTP ${status}${shown ? ` "${shown}"` : ''}`;
+  if (ACCESS_CHECK.test(title)) return `access check "${shown}"`;
+  if (body.trim().length < MIN_PAGE_TEXT) return 'no visible text';
+  return null;
 }
 
 export async function collectPreviews(resources, { cacheDir, network = true, refresh = false, screenshots = true, log = console.log, now = Date.now(), discoverUrl = discover, validateImage = usableImage, browserFactory } = {}) {
@@ -120,10 +128,13 @@ export async function collectPreviews(resources, { cacheDir, network = true, ref
     }
     if (!network || (!refresh && cached && now < (cached.retryAfter ?? cached.checkedAt + 30 * DAY))) return [url, cached ?? { kind: 'text', title: '', description: '' }];
     let metadata = {};
-    let error;
     let result;
-    try { metadata = await discoverUrl(url); } catch (failure) { error = failure.message; }
+    // Each step records why it gave no preview, so the build log can explain a fallback.
+    let pageIssue;
+    let captureIssue = screenshots ? undefined : 'screenshots off';
+    try { metadata = await discoverUrl(url); } catch (failure) { pageIssue = failure.cause?.code ? `${failure.message} (${failure.cause.code})` : failure.message; }
     if (metadata.image && await validateImage(metadata.image)) result = { kind: 'image', image: metadata.image, imageAlt: metadata.imageAlt ?? '' };
+    else pageIssue ??= metadata.image ? 'preview image is not usable' : 'no preview image';
     if (!result && screenshots) {
       let page;
       try {
@@ -132,10 +143,15 @@ export async function collectPreviews(resources, { cacheDir, network = true, ref
         // Preview navigation is read-only. Never visit local/private subresources.
         await page.route('**/*', (route) => publicUrl(route.request().url()) ? route.continue() : route.abort());
         let response;
-        try { response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 16_000 }); } catch (failure) { error = failure.message.split('\n')[0]; }
+        try { response = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 16_000 }); } catch (failure) { captureIssue = failure.message.split('\n')[0]; }
+        // Some pages, such as Unit 42, hide their body for a few seconds while they load.
+        // Wait for visible text before judging the page, then give it time to settle.
+        await page.waitForFunction((minimum) => (document.body?.innerText ?? '').trim().length >= minimum, MIN_PAGE_TEXT, { timeout: 6000 }).catch(() => {});
         await page.waitForTimeout(1800);
         const rendered = await page.evaluate(() => ({ title: document.title, body: document.body?.innerText ?? '', html: document.documentElement.outerHTML, url: location.href }));
-        if (blockedPage(rendered.title, rendered.body, response?.status() ?? 200) || !publicUrl(rendered.url)) throw new Error('Source unavailable or access check');
+        // A failed navigation leaves the browser's own error page, which is not a public URL; report the navigation error then.
+        const blocked = publicUrl(rendered.url) ? blockReason(rendered.title, rendered.body, response?.status() ?? 200) : captureIssue ?? 'redirected to a non-public address';
+        if (blocked) throw new Error(blocked);
         const renderedMeta = extractMetadata(rendered.html.slice(0, MAX_HTML_BYTES), rendered.url);
         metadata = { ...metadata, title: metadata.title || renderedMeta.title, description: metadata.description || renderedMeta.description };
         if (renderedMeta.image && await validateImage(renderedMeta.image)) result = { kind: 'image', image: renderedMeta.image, imageAlt: renderedMeta.imageAlt };
@@ -145,7 +161,7 @@ export async function collectPreviews(resources, { cacheDir, network = true, ref
           result = { kind: 'screenshot', file, imageAlt: '' };
         }
       } catch (failure) {
-        error = failure.message.split('\n')[0];
+        captureIssue = failure.message.split('\n')[0];
         if (!browser && !browserWarning) { log('Screenshot browser unavailable; preserving cached previews. Run npm run setup:browsers to enable captures.'); browserWarning = true; }
       } finally { await page?.close().catch(() => {}); }
     }
@@ -153,11 +169,13 @@ export async function collectPreviews(resources, { cacheDir, network = true, ref
     if (updated % 10 === 0) log(`Checked ${updated} previews…`);
     if (result) return [url, { ...metadata, ...result, checkedAt: now }];
     // A temporary failure must not erase the last successful image.
-    return [url, { ...cached, kind: cached?.kind ?? 'text', title: metadata.title || cached?.title || '', description: metadata.description || cached?.description || '', checkedAt: now, retryAfter: now + DAY, error: error ?? 'No preview image available' }];
+    return [url, { ...cached, kind: cached?.kind ?? 'text', title: metadata.title || cached?.title || '', description: metadata.description || cached?.description || '', checkedAt: now, retryAfter: now + DAY, error: `page: ${pageIssue}; screenshot: ${captureIssue}` }];
   });
   await browser?.close();
   // Removed README URLs do not leave active metadata entries behind.
   manifest.entries = Object.fromEntries(entries);
+  const missing = entries.filter(([, entry]) => entry.kind === 'text');
+  if (missing.length) log(`No preview image for ${missing.length} link${missing.length === 1 ? '' : 's'}:\n${missing.map(([url, entry]) => `  ${url} — ${entry.error ?? 'not checked yet'}`).join('\n')}`);
   await writeFile(path.join(cacheDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   return manifest.entries;
 }
