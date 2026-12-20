@@ -50,7 +50,12 @@ function openPreview(resource, button, keyboard) {
     // Shape the image element like the picture. The thumbnail usually knows the shape already, so nothing moves on load.
     const shape = (source) => { if (source?.naturalWidth) image.style.setProperty('--ratio', source.naturalWidth / source.naturalHeight); };
     shape(button.querySelector('img'));
-    image.addEventListener('load', () => { shape(image); figure.classList.remove('has-no-image'); }, { once: true });
+    image.addEventListener('load', () => {
+      shape(image);
+      figure.classList.remove('has-no-image');
+      // A late image can change the panel's height. Keep a focused Close in view.
+      if (document.activeElement?.matches('.close-preview')) document.activeElement.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+    }, { once: true });
     figure.append(image);
     watchImage(image, figure);
   }
@@ -83,6 +88,7 @@ function openPreview(resource, button, keyboard) {
 
 function setSection({ focus = false } = {}) {
   closePreview();
+  const written = location.hash.length > 1;
   let hash;
   try { hash = decodeURIComponent(location.hash.slice(1)); } catch { hash = ''; }
   if (hash === 'resources') hash = selectedSection;
@@ -105,7 +111,7 @@ function setSection({ focus = false } = {}) {
   emptyState.hidden = true;
   // Correct a wrong hash, but add none to a plain address. A hash written during load makes the browser
   // jump to that section, past the header, and start keyboard focus there.
-  if (hash && target.id !== hash) history.replaceState(null, '', `#${selectedSection}`);
+  if (written && target.id !== hash) history.replaceState(null, '', `#${selectedSection}`);
   const url = new URL(location.href);
   url.searchParams.delete('q');
   url.searchParams.delete('variant');
@@ -131,7 +137,8 @@ function revealSectionStart(section) {
   scroller.scrollBy({ top: offset - padding, behavior: 'instant' });
 }
 
-// Show the whole panel when it fits. When it does not fit, show its start and keep that in view.
+// Show the panel with its section heading when both fit. When they do not fit, put the panel at the top
+// of the view, so the heading is never cut in half.
 function revealPanel() {
   const scroller = galleryScroller();
   const page = scroller === document.scrollingElement;
@@ -139,10 +146,11 @@ function revealPanel() {
   const viewHeight = page ? innerHeight : scroller.clientHeight;
   const padding = parseFloat(getComputedStyle(scroller).scrollPaddingTop) || 0;
   const { top, bottom } = panel.getBoundingClientRect();
-  const start = top - viewTop - padding;
-  const end = bottom - viewTop - viewHeight;
-  if (start < 0) scroller.scrollBy({ top: start, behavior: 'instant' });
-  else if (end > 0) scroller.scrollBy({ top: Math.min(end, start), behavior: 'instant' });
+  const toSectionStart = panel.closest('.resource-section').getBoundingClientRect().top - viewTop - padding;
+  const pastBottom = bottom - viewTop - viewHeight;
+  let distance = top - viewTop - 16;
+  if (pastBottom <= toSectionStart) distance = toSectionStart < 0 ? toSectionStart : Math.max(0, pastBottom);
+  if (distance) scroller.scrollBy({ top: distance, behavior: 'instant' });
 }
 
 const normalize = (value) => value.normalize('NFKD').replace(/\p{Diacritic}/gu, '').toLowerCase();
@@ -189,7 +197,8 @@ document.addEventListener('click', (event) => {
   if (categoryLink && plainClick && categoryLink.origin === location.origin && categoryLink.pathname === location.pathname) {
     // Change the URL without the browser's own jump to the section anchor.
     event.preventDefault();
-    if (categoryLink.hash !== location.hash) history.pushState(null, '', categoryLink.hash);
+    const shown = !location.hash && decodeURIComponent(categoryLink.hash.slice(1)) === selectedSection;
+    if (categoryLink.hash !== location.hash) history[shown ? 'replaceState' : 'pushState'](null, '', categoryLink.hash);
     setSection({ focus: true });
   }
 });
