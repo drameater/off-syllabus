@@ -45,18 +45,15 @@ Screenshot capture needs Chromium (`npm run setup:browsers`). Without it, metada
 
 Captures run with the Chromium sandbox on, because the build visits third-party pages. Playwright turns the sandbox off by default. Its bundled Chromium can also lag behind Chrome security releases. To capture with a current Chromium-based browser, set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`, for example `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/Applications/Helium.app/Contents/MacOS/Helium npm run previews:refresh`. Playwright uses a temporary profile, so your browser profile is not touched.
 
-## Publish later with GitHub Pages
+## Publish with GitHub Pages
 
-The included workflow has not been run or published by this local work. When ready:
+The site is live at `https://drameater.github.io/off-syllabus/`. The workflow in `.github/workflows/pages.yml` builds and deploys it on each push to `main` that changes `README.md`, `previews.json`, `site/`, `scripts/`, `tests/`, the package files, or the workflow. Pages uses **GitHub Actions** as its source (**Settings → Pages → Build and deployment**), so no `gh-pages` branch or uploaded output is needed. Keep `node_modules/`, `.cache/`, and `dist/` ignored.
 
-1. In the repository's **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source. The workflow is already included; skip GitHub's suggested starter templates.
-2. When ready to publish, commit and push the website source files, package lockfile, and `.github/workflows/pages.yml` to `main`. Keep `node_modules/`, `.cache/`, and `dist/` ignored.
-3. Open **Actions → Build and publish the catalog** and wait for the build and deployment to succeed. If needed, start it with **Run workflow** on `main`.
-4. Open the deployment URL from that run or **Settings → Pages**. No separate server, `gh-pages` branch, or manually uploaded output is needed.
+The repository allows only GitHub-owned actions, pinned to full commit SHAs. A new third-party action, or one referenced by tag, fails the run.
 
-After setup, changes to the README trigger discovery, a static build, and deployment automatically. Pull requests run tests and an offline build; their new URLs are not visited. To force a refresh later, run the workflow manually with **Refresh cached previews** checked. There is no scheduled job.
+Each such push discovers previews for new or stale URLs, builds the site, and deploys it. Pull requests run tests and an offline build; their new URLs are not visited. To force a refresh, run the workflow manually with **Refresh cached previews** checked. There is no scheduled job.
 
-For this repository the default project URL is `https://drameater.github.io/off-syllabus/`. The output uses relative asset URLs and hash navigation, so it works under that project path or a custom domain without rewriting routes. Hosting is free for a public repository on GitHub Free; standard GitHub-hosted Actions runners are also free for public repositories. Private repositories depend on your GitHub plan and Actions allowance.
+The output uses relative asset URLs and hash navigation, so it works under that project path or a custom domain without rewriting routes. Hosting is free for a public repository on GitHub Free; standard GitHub-hosted Actions runners are also free for public repositories. Private repositories depend on your GitHub plan and Actions allowance.
 
 ## Source layout
 
