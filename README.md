@@ -57,12 +57,11 @@ A collection of manually curated links to useful or interesting computer science
 ### Tools & Utilities
 
 - [Number System Converter (Bin-Hex-Dec)](https://solst-ice.github.io/bin-hex-dec/) - Tool to help learn reading binary and hexadecimal.
+- [IT Tools](https://it-tools.tech/) - Open-source collection of browser-based developer utilities, including format converters, encoders, hash and token generators, a JWT parser, a regex tester, and subnet calculators.
 - [Dangit, Git!](https://dangitgit.com/) - Plain-English fixes for common Git mistakes.
   - _(See also: [Oh Shit, Git!?](https://ohshitgit.com/); same content, no filter)_
 - [Coding Fonts](https://coding-fonts.pages.dev/) - Interactive preview of popular programming and terminal fonts.
 - [Nerd Fonts](https://www.nerdfonts.com/) - Patched developer fonts aggregating icons from Font Awesome, Devicons, Octicons, and more.
-- [Alembic Shader Lab](https://lab.alembic.space/) - Browser-based playground for creating, combining, and exporting procedural and image shaders.
-- [Blueprint](https://www.blueprint.io/) - AI-assisted tool for designing hardware prototypes through conversation.
 - [Cloudflare Radar](https://radar.cloudflare.com/) - Interactive view of global Internet traffic, outages, routing, protocol adoption, bot activity, attacks, domain trends, and network quality.
 - [Is Your Site Agent-Ready?](https://isitagentready.com/) - Cloudflare scanner for auditing a site's discoverability and usability by AI agents.
 
@@ -139,7 +138,6 @@ Last reviewed: December 2026. Plans, limits, and prices change often, so check e
 - [Madaidan's Insecurities](https://madaidans-insecurities.github.io/index.html) - Critical, well-sourced analysis of common security misconceptions and weak configurations.
 - [GPG.fail](https://gpg.fail/) - A pointed critique of GPG/PGP's usability and security model.
 - [Linux Kernel Hardware Vulnerability Docs](https://www.kernel.org/doc/html/latest/admin-guide/hw-vuln/index.html) - Official kernel documentation on hardware vulnerabilities (Spectre, Meltdown, etc.).
-- [sec-context (Arcanum-Sec)](https://github.com/Arcanum-Sec/sec-context) - Collection of security anti-patterns to help AI generate safer code.
 
 ### Tools
 
@@ -216,3 +214,4 @@ Resources documenting how legitimate system tools and trusted software can be ab
 
 - [Mockdown](https://www.mockdown.design/) - Browser-based tool for creating quick UI mockups using Markdown-like syntax.
 - [OKLCH Color Picker](https://oklch.net/) - Color picker using the perceptually uniform OKLCH color space.
+- [Alembic Shader Lab](https://lab.alembic.space/) - Browser-based playground for creating, combining, and exporting procedural and image shaders.
