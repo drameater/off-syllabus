@@ -1,6 +1,6 @@
 # off-syllabus
 
-A collection of manually curated links to useful or interesting compsci/cybersecurity tools and resources. More so a map for you to explore than a reading list or a study guide. Updated as I find new things.
+A collection of manually curated links to useful or interesting computer science, AI, cybersecurity, and design tools and resources. More so a map for you to explore than a reading list or a study guide. Updated as I find new things.
 
 ---
 

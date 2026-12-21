@@ -1,6 +1,6 @@
 ---
 name: Off Syllabus
-description: Grove — a sage and green visual index of curated computer science and cybersecurity resources.
+description: Grove — a sage and green visual index of curated computer science, AI, cybersecurity, and design resources.
 colors:
   canvas: "#fbfdfb"
   page: "#ecf0e9"

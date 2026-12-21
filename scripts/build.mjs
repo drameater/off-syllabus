@@ -71,7 +71,7 @@ export async function build({ network = true, refresh = false, screenshots = tru
   const gallery = `<p class="search-status" role="status" aria-live="polite" hidden></p><div class="empty-state" hidden><h2>No resources found.</h2><p>Try another term, or return to the full index.</p><button class="button" type="button" data-reset-search>Clear search</button></div><noscript><p class="noscript-note">Browse the full index below.</p></noscript>${content}`;
   const readmeContent = readmePages(readme);
   const pages = [
-    { file: 'index.html', title: 'Off Syllabus — computer science & cybersecurity resources', content: gallery, kind: 'gallery' },
+    { file: 'index.html', title: 'Off Syllabus — computer science, AI, cybersecurity, and design resources', content: gallery, kind: 'gallery' },
     { file: 'index/index.html', title: 'Index — Off Syllabus', content: `<article class="readme-document"><h1>Index</h1>${readmeContent.index}</article>`, kind: 'index' },
     { file: 'about/index.html', title: 'About — Off Syllabus', content: `<article class="about-document"><h1>About</h1>${readmeContent.about}</article>`, kind: 'about' },
   ];
