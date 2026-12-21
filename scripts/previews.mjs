@@ -115,7 +115,7 @@ function blockReason(title, body, status) {
   return null;
 }
 
-export async function collectPreviews(resources, { cacheDir, network = true, refresh = false, screenshots = true, log = console.log, now = Date.now(), discoverUrl = discover, validateImage = usableImage, browserFactory } = {}) {
+export async function collectPreviews(resources, { cacheDir, network = true, refresh = false, screenshots = true, log = console.log, now = Date.now(), discoverUrl = discover, validateImage = usableImage, browserFactory, covered = new Set() } = {}) {
   await mkdir(path.join(cacheDir, 'screenshots'), { recursive: true });
   let manifest;
   try { manifest = JSON.parse(await readFile(path.join(cacheDir, 'manifest.json'), 'utf8')); } catch { manifest = { version: 1, entries: {} }; }
@@ -180,8 +180,9 @@ export async function collectPreviews(resources, { cacheDir, network = true, ref
   await browser?.close();
   // Removed README URLs do not leave active metadata entries behind.
   manifest.entries = Object.fromEntries(entries);
-  const missing = entries.filter(([, entry]) => entry.kind === 'text');
-  if (missing.length) log(`No preview image for ${missing.length} link${missing.length === 1 ? '' : 's'}:\n${missing.map(([url, entry]) => `  ${url} — ${entry.error ?? 'not checked yet'}`).join('\n')}`);
+  // Report only links that were checked and failed; previews.json covers the links in `covered`.
+  const missing = entries.filter(([url, entry]) => entry.kind === 'text' && entry.error && !covered.has(url));
+  if (missing.length) log(`No preview image for ${missing.length} link${missing.length === 1 ? '' : 's'}:\n${missing.map(([url, entry]) => `  ${url} — ${entry.error}`).join('\n')}`);
   await writeFile(path.join(cacheDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
   return manifest.entries;
 }

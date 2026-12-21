@@ -96,6 +96,16 @@ test('the build log names each link without a preview image and gives the reason
     assert.match(log, /https:\/\/blocked\.example\/.*HTTP 403/);
     assert.match(log, /https:\/\/plain\.example\/.*no preview image/);
     assert.doesNotMatch(log, /good\.example/);
+    // A link that previews.json covers has an image, and an offline build with no cache has checked nothing; neither is a failure to report.
+    lines.length = 0;
+    await collectPreviews([{ url: 'https://blocked.example/' }], { cacheDir, refresh: true, screenshots: false, now: 2000, log: (line) => lines.push(line), discoverUrl: async () => { throw new Error('HTTP 403'); }, covered: new Set(['https://blocked.example/']) });
+    assert.doesNotMatch(lines.join('\n'), /blocked\.example/);
+    const emptyCache = await mkdtemp(path.join(os.tmpdir(), 'off-syllabus-empty-'));
+    try {
+      lines.length = 0;
+      await collectPreviews(Object.keys(pages).map((url) => ({ url })), { cacheDir: emptyCache, network: false, log: (line) => lines.push(line) });
+      assert.deepEqual(lines, []);
+    } finally { await rm(emptyCache, { recursive: true, force: true }); }
   } finally { await rm(cacheDir, { recursive: true, force: true }); }
 });
 

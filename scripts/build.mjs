@@ -38,8 +38,8 @@ export async function build({ network = true, refresh = false, screenshots = tru
   const groups = parseReadme(readme);
   const originals = groups.flatMap((group) => group.sections.flatMap((section) => section.resources));
   log(`Building ${originals.length} resources from README.md${network ? '' : ' (cached previews only)'}…`);
-  const metadata = await collectPreviews(originals, { cacheDir, network, refresh, screenshots, log });
   const manual = await manualPreviews(root);
+  const metadata = await collectPreviews(originals, { cacheDir, network, refresh, screenshots, log, covered: new Set(manual.keys()) });
   const resources = [];
   for (const group of groups) for (const section of group.sections) {
     section.resources = section.resources.map((entry) => {
