@@ -48,6 +48,7 @@ A collection of manually curated links to useful or interesting computer science
 - [The Missing Semester of Your CS Education](https://missing.csail.mit.edu/) - MIT course covering the practical tools that CS programs often leave students to learn independently, including shells, editors, Git, debugging, profiling, packaging, code quality, and agentic coding.
 - [Learn Git Branching](https://learngitbranching.js.org/) - Interactive, visual Git tutorial with progressively more difficult exercises covering commits, branches, merging, rebasing, remotes, and advanced history manipulation.
 - [The Rust Programming Language: Brown University Edition](https://rust-book.cs.brown.edu/experiment-intro.html) - Experimental fork of the official Rust Book with quizzes, annotations, misconception-driven edits, and research-backed visualizations of ownership and program behavior.
+- [Operating Systems: Three Easy Pieces (OSTEP)](https://pages.cs.wisc.edu/~remzi/OSTEP/) - Free operating systems textbook by Remzi and Andrea Arpaci-Dusseau, built around virtualization, concurrency, and persistence, with homework and projects.
 - [Security Titles](https://securitytitles.com/) - Reference of cybersecurity job titles, roles, and career progression paths.
 - [Wizard Zines Comics](https://wizardzines.com/comics/) - Illustrated explainers on Linux, networking, and programming concepts by Julia Evans.
 - [IBM Think: Prompt Engineering](https://www.ibm.com/think/prompt-engineering) - Practical introduction to prompting LLMs effectively.
@@ -58,6 +59,8 @@ A collection of manually curated links to useful or interesting computer science
 
 - [Number System Converter (Bin-Hex-Dec)](https://solst-ice.github.io/bin-hex-dec/) - Tool to help learn reading binary and hexadecimal.
 - [IT Tools](https://it-tools.tech/) - Open-source collection of browser-based developer utilities, including format converters, encoders, hash and token generators, a JWT parser, a regex tester, and subnet calculators.
+- [Compiler Explorer](https://godbolt.org/) - Interactive online compiler that shows the assembly output of C, C++, Rust, Go, and many other languages as you type.
+- [explainshell](https://explainshell.com/) - Paste a shell command to see the manual-page help text that matches each part of it.
 - [Dangit, Git!](https://dangitgit.com/) - Plain-English fixes for common Git mistakes.
   - _(See also: [Oh Shit, Git!?](https://ohshitgit.com/); same content, no filter)_
 - [Coding Fonts](https://coding-fonts.pages.dev/) - Interactive preview of popular programming and terminal fonts.
@@ -70,6 +73,8 @@ A collection of manually curated links to useful or interesting computer science
 - [Making Software](https://www.makingsoftware.com/) - An in-progress illustrated book explaining how everyday software internals actually work (touchscreens, Gaussian blur, Bézier curves, etc.).
 - [Interim Computer Museum](https://icm.museum/) - Hands-on computing-history museum preserving vintage hardware and software through interactive and remotely accessible systems.
 - [Beginner's Guide to Linkers](https://www.lurklurk.org/linkers/linkers.html) - Detailed introduction to how native linkers combine object files, resolve symbols, lay out code and data, manage libraries, and produce executable programs.
+- [Putting the "You" in CPU](https://cpu.land/) - Illustrated article by Lexi Mattick and Hack Club on what happens when you run a program, covering system calls, multitasking, ELF files, paging, and fork-exec on Linux.
+- [What happens when...](https://github.com/alex/what-happens-when) - Collaborative, detailed answer to the interview question "What happens when you type google.com into your browser and press enter?", starting from the key press itself.
 - [Bret Victor's Reading List](https://worrydream.com/refs/) - Bret Victor's personal bibliography: papers and essays that shaped his thinking on programming, education, and interfaces.
 - [Bret Victor Refs (Searchable Mirror)](https://bret-victor-refs.vercel.app/) - An alternate presentation of the above.
 - [Anthropic Engineering Blog](https://www.anthropic.com/engineering) - Technical deep dives from Anthropic's engineering team on building and scaling Claude.
@@ -121,6 +126,7 @@ Last reviewed: December 2026. Plans, limits, and prices change often, so check e
 
 - [Cloudflare Learning Center](https://www.cloudflare.com/learning/) - Accessible explanations of networking and security fundamentals.
 - [Hack The Box Academy](https://academy.hackthebox.com/) - Structured, hands-on cybersecurity training with lab environments.
+- [pwn.college](https://pwn.college/) - Free, hands-on security education platform from Arizona State University. You work through challenges in a browser-based workspace and earn belts as you progress from the fundamentals to binary exploitation.
 - [Begin RE](http://ophirharpaz.com/begin.re/) - Beginner-oriented reverse engineering workshop by Ophir Harpaz, built around practical, step-by-step exercises for learning the foundations of program analysis.
 - [Hackflix](https://h4ckfl1x.com/) - Searchable collection of security conference videos for discovering technical talks across offensive security, defensive security, reverse engineering, research, and related topics.
 - [Guided Hacking: Malware Analysis Tutorials](https://guidedhacking.com/forums/malware-analysis-tutorials.525/) - Community forums and tutorials focused on malware analysis and reverse engineering.
@@ -169,6 +175,8 @@ Last reviewed: December 2026. Plans, limits, and prices change often, so check e
 - [SafeCurves](https://safecurves.cr.yp.to/) - Analysis of elliptic curve security criteria by Daniel J. Bernstein and Tanja Lange.
 - [fancy-cryptography](https://github.com/fancy-cryptography/fancy-cryptography) - Collection of advanced and non-standard cryptographic constructions.
 - [Cryptopals](https://cryptopals.com/) - Eight progressively harder sets of coding challenges that teach how real-world cryptosystems are built and attacked by having you break them yourself. Works in any programming language, and no prior crypto knowledge is needed.
+- [The Illustrated TLS 1.3 Connection](https://tls13.xargs.org/) - Every byte of a TLS 1.3 session explained and reproduced, from key exchange to close.
+  - _(See also: [TLS 1.2](https://tls12.xargs.org/), [QUIC](https://quic.xargs.org/), and [DTLS](https://dtls.xargs.org/); the same treatment for related protocols)_
 - [NIST Post-Quantum Cryptography](https://csrc.nist.gov/projects/post-quantum-cryptography) - NIST's hub for the post-quantum standards: ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for digital signatures, plus the algorithms still in standardization and migration guidance.
   - _(See also: [FIPS 203](https://csrc.nist.gov/pubs/fips/203/final), [FIPS 204](https://csrc.nist.gov/pubs/fips/204/final), [FIPS 205](https://csrc.nist.gov/pubs/fips/205/final), and [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final); the final standards and NIST's transition plan, which removes quantum-vulnerable algorithms from its standards by 2035)_
 - [NSA CNSA 2.0](https://www.nsa.gov/resources/cnsa-suite/) - NSA's Commercial National Security Algorithm Suite 2.0: the quantum-resistant algorithms required for U.S. national security systems (ML-KEM-1024, ML-DSA-87, AES-256, SHA-384/512, and LMS or XMSS for software and firmware signing) and the timeline for moving to them by 2035.
