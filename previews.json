@@ -1,3 +1,4 @@
 {
-  "https://radar.cloudflare.com/": "https://radar.cloudflare.com/assets/images/og-v2.png"
+  "https://radar.cloudflare.com/": "https://radar.cloudflare.com/assets/images/og-v2.png",
+  "https://godbolt.org/": "https://raw.githubusercontent.com/compiler-explorer/compiler-explorer/42cf30d7a69720dcba79b05e193f2e8819e82cf5/public/template_screenshots/LLVM-IR.default.png"
 }

@@ -120,3 +120,23 @@ test('missing screenshot files are retried, and an unavailable browser does not 
     assert.equal(JSON.parse(await readFile(path.join(cacheDir, 'manifest.json'), 'utf8')).version, 1);
   } finally { await rm(cacheDir, { recursive: true, force: true }); }
 });
+
+test('a nearly empty screenshot is retaken once, and a normal one is not', async () => {
+  const cacheDir = await mkdtemp(path.join(os.tmpdir(), 'off-syllabus-blank-'));
+  const run = async (sizes) => {
+    let shots = 0;
+    const page = {
+      route: async () => {}, goto: async () => ({ status: () => 200 }), reload: async () => {}, waitForFunction: async () => {}, waitForTimeout: async () => {}, close: async () => {},
+      evaluate: async () => ({ title: 'Page', body: 'Visible text that is long enough to count.', html: '<title>Page</title>', url: 'https://example.org/' }),
+      screenshot: async ({ path: file }) => { const image = Buffer.alloc(sizes[Math.min(shots++, sizes.length - 1)]); await writeFile(file, image); return image; },
+    };
+    const result = await collectPreviews([{ url: 'https://example.org/' }], { cacheDir, refresh: true, now: 1000, log: () => {}, discoverUrl: async () => ({}), browserFactory: async () => ({ newPage: async () => page, close: async () => {} }) });
+    const entry = result['https://example.org/'];
+    return { shots, kind: entry.kind, size: (await readFile(path.join(cacheDir, entry.file))).length };
+  };
+  try {
+    assert.deepEqual(await run([6_757, 46_535]), { shots: 2, kind: 'screenshot', size: 46_535 });
+    assert.deepEqual(await run([46_535]), { shots: 1, kind: 'screenshot', size: 46_535 });
+    assert.deepEqual(await run([8_935]), { shots: 2, kind: 'screenshot', size: 8_935 });
+  } finally { await rm(cacheDir, { recursive: true, force: true }); }
+});

@@ -108,8 +108,10 @@ test('an offline build derives navigation from README, escapes source text, and 
     await cp(path.join(ROOT, 'site'), path.join(root, 'site'), { recursive: true });
     await symlink(path.join(ROOT, 'node_modules'), path.join(root, 'node_modules'), 'dir');
     await writeFile(path.join(root, 'README.md'), '## Fresh group\n### Fresh category\n- [A <script> title](https://example.org/) - A & B\n- https://example.net/\n');
-    // previews.json supplies an image for a link the build cannot preview, such as a site that blocks automated visitors.
+    // previews.json sets the image for a link, even when the build has its own preview, such as a tiny share icon.
     await writeFile(path.join(root, 'previews.json'), JSON.stringify({ 'https://example.org/': 'https://example.org/share.png', 'https://removed.example/': 'https://removed.example/share.png' }));
+    await mkdir(path.join(root, '.cache', 'previews'), { recursive: true });
+    await writeFile(path.join(root, '.cache', 'previews', 'manifest.json'), JSON.stringify({ version: 1, entries: { 'https://example.org/': { kind: 'image', image: 'https://example.org/icon.png', checkedAt: 0 } } }));
     const lines = [];
     const result = await build({ root, network: false, log: (line) => lines.push(line) });
     const html = await readFile(path.join(root, 'dist', 'index.html'), 'utf8');
@@ -117,6 +119,7 @@ test('an offline build derives navigation from README, escapes source text, and 
     assert.match(html, /<img src="https:\/\/example\.org\/share\.png"/);
     assert.equal(result.resources[1].preview, null);
     assert.match(lines.join('\n'), /previews\.json.*https:\/\/removed\.example\//);
+    assert.doesNotMatch(lines.join('\n'), /previews\.json.*https:\/\/example\.org\//);
     assert.equal(result.resources.length, 2);
     assert.match(html, /Fresh category/);
     assert.match(html, /href="#fresh-group\/fresh-category"/);

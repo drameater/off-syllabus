@@ -8,7 +8,7 @@ import { readmePages } from './readme.mjs';
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const external = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg>';
 
-/** previews.json maps a README link to its preview image, for sites that block automated visitors. The build uses it only when it finds no preview itself. */
+/** previews.json maps a README link to its preview image, for sites that block automated visitors or whose own share image is poor. It replaces any preview the build finds. */
 async function manualPreviews(root) {
   let entries;
   try { entries = JSON.parse(await readFile(path.join(root, 'previews.json'), 'utf8')); } catch (error) { if (error.code === 'ENOENT') return new Map(); throw new Error(`previews.json: ${error.message}`); }
@@ -40,12 +40,13 @@ export async function build({ network = true, refresh = false, screenshots = tru
   log(`Building ${originals.length} resources from README.md${network ? '' : ' (cached previews only)'}…`);
   const manual = await manualPreviews(root);
   const metadata = await collectPreviews(originals, { cacheDir, network, refresh, screenshots, log, covered: new Set(manual.keys()) });
+  const unused = new Set(manual.keys());
   const resources = [];
   for (const group of groups) for (const section of group.sections) {
     section.resources = section.resources.map((entry) => {
       const preview = metadata[previewKey(entry.url)];
-      const manualImage = preview?.kind === 'image' || preview?.kind === 'screenshot' ? undefined : manual.get(previewKey(entry.url));
-      if (manualImage) manual.delete(previewKey(entry.url));
+      const manualImage = manual.get(previewKey(entry.url));
+      unused.delete(previewKey(entry.url));
       const resource = {
         ...entry,
         title: entry.title || preview?.title || new URL(entry.url).hostname,
@@ -54,13 +55,13 @@ export async function build({ network = true, refresh = false, screenshots = tru
         group: group.title,
         category: section.title,
         section: section.id,
-        preview: preview?.kind === 'image' ? { kind: 'image', src: preview.image } : preview?.kind === 'screenshot' ? { kind: 'screenshot', src: `./previews/${path.basename(preview.file)}` } : manualImage ? { kind: 'image', src: manualImage } : null,
+        preview: manualImage ? { kind: 'image', src: manualImage } : preview?.kind === 'image' ? { kind: 'image', src: preview.image } : preview?.kind === 'screenshot' ? { kind: 'screenshot', src: `./previews/${path.basename(preview.file)}` } : null,
       };
       resources.push(resource);
       return resource;
     });
   }
-  for (const url of manual.keys()) log(`previews.json: ${url} is unused. The link is not in README.md, or the build found its own preview.`);
+  for (const url of unused) log(`previews.json: ${url} is unused. The link is not in README.md.`);
   const firstSection = groups[0].sections[0].id;
   const navigation = (home) => groups.map((group) => `<div class="index-group"><h2>${e(group.title)}</h2><ul>${group.sections.map((section) => `<li><a href="${home}#${e(section.id)}" data-section-link><span>${e(section.title)}</span></a></li>`).join('')}</ul></div>`).join('');
   const content = groups.map((group) => group.sections.map((section) => `<section class="resource-section" id="${e(section.id)}" aria-labelledby="heading-${e(section.id.replaceAll('/', '-'))}"><header class="section-heading"><h2 id="heading-${e(section.id.replaceAll('/', '-'))}" tabindex="-1">${e(section.title)}</h2><p class="resource-count">${section.resources.length} resources</p></header>${section.description ? `<p class="section-description">${e(section.description)}</p>` : ''}<div class="preview-slot"></div><div class="resource-grid">${section.resources.map((resource) => `<article class="resource" id="${resource.id}" data-resource-id="${resource.id}"><button type="button" class="resource-thumbnail${resource.preview ? '' : ' has-no-image'}" data-preview="${resource.id}" aria-label="Preview ${e(resource.title)}" aria-expanded="false" aria-controls="preview-panel">${previewHtml(resource)}<span class="thumbnail-action" aria-hidden="true">Preview</span></button><div class="resource-heading"><h3><a href="${e(resource.url)}" target="_blank" rel="noopener noreferrer">${titleHtml(resource.title)}</a></h3><span class="resource-domain" title="${e(resource.domain)}">${e(resource.domain)}</span></div>${resource.description ? `<p class="resource-description">${e(resource.description)}</p>` : ''}</article>`).join('')}</div></section>`).join('')).join('');

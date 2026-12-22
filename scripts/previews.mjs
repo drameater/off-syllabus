@@ -7,6 +7,8 @@ import { digest, publicUrl, previewKey } from './catalog.mjs';
 const DAY = 86_400_000;
 const MAX_HTML_BYTES = 2_000_000;
 const MIN_PAGE_TEXT = 35;
+// A 1280×800 capture below this size is almost one flat color.
+const MIN_SCREENSHOT_BYTES = 10_000;
 const ACCESS_CHECK = /just a moment|attention required|access denied|403 forbidden|404 not found|page not found|checking your browser|verify you are human/i;
 
 export async function mapConcurrent(values, concurrency, operation) {
@@ -163,7 +165,14 @@ export async function collectPreviews(resources, { cacheDir, network = true, ref
         if (renderedMeta.image && await validateImage(renderedMeta.image) === true) result = { kind: 'image', image: renderedMeta.image, imageAlt: renderedMeta.imageAlt };
         else {
           const file = `screenshots/${digest(url)}.jpg`;
-          await page.screenshot({ path: path.join(cacheDir, file), type: 'jpeg', quality: 72, fullPage: false, timeout: 7000, animations: 'disabled' });
+          const capture = () => page.screenshot({ path: path.join(cacheDir, file), type: 'jpeg', quality: 72, fullPage: false, timeout: 7000, animations: 'disabled' });
+          // The browser sometimes captures a page before it draws the text. Load the page again and retake once.
+          // Keep the second capture either way, because some pages really are this plain.
+          if ((await capture()).length < MIN_SCREENSHOT_BYTES) {
+            await page.reload({ waitUntil: 'load', timeout: 16_000 }).catch(() => {});
+            await page.waitForTimeout(3000);
+            await capture();
+          }
           result = { kind: 'screenshot', file, imageAlt: '' };
         }
       } catch (failure) {
