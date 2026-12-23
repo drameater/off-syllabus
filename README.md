@@ -147,7 +147,7 @@ Last reviewed: December 2026. Plans, limits, and prices change often, so check e
 
 ### Tools
 
-- [CyberChef](https://cyberchef.org/) - Browser-based data transformation and analysis tool ("the Cyber Swiss Army Knife").
+- [CyberChef](https://gchq.github.io/CyberChef/) - Browser-based data transformation and analysis tool ("the Cyber Swiss Army Knife").
 - [CyberChef (Cyber Skyline Mirror)](https://cyberchef.cyberskyline.com/) - Mirror of CyberChef, hosted by Cyber Skyline.
 - [GreyNoise Check Labs](https://check.labs.greynoise.io/) - Quick lookup to determine if an IP is known internet scanner noise.
 - [Living off the False Positive](https://br0k3nlab.com/LoFP/) - Nightly refreshed, searchable collection of false-positive conditions extracted from popular detection rules and organized by rule source, data source, and MITRE ATT&CK technique; useful for alert triage, detection engineering, and evaluating evasive opportunities.
